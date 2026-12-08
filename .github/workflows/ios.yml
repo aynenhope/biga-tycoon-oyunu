@@ -33,23 +33,33 @@ jobs:
           else
             npx cap sync ios
           fi
-          cd ios/App
-          pod install
-          ls -la
-          ls -la App.xcworkspace
+          if [ -f "ios/App/Podfile" ]; then
+            cd ios/App && pod install --repo-update
+          fi
+          ls -la ios/App
 
       - name: Build iOS project and package IPA
         working-directory: ios/App
         run: |
-          xcodebuild -workspace App.xcworkspace \
-            -scheme App \
-            -configuration Debug \
-            -sdk iphoneos \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO && \
-          mkdir -p Payload && \
-          cp -r build/Build/Products/Debug-iphoneos/App.app Payload/ && \
+          if [ -d "App.xcworkspace" ]; then
+            xcodebuild -workspace App.xcworkspace \
+              -scheme App \
+              -configuration Debug \
+              -sdk iphoneos \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO
+          else
+            xcodebuild -project App/App.xcodeproj \
+              -scheme App \
+              -configuration Debug \
+              -sdk iphoneos \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO
+          fi
+          mkdir -p Payload
+          cp -r build/Build/Products/Debug-iphoneos/App.app Payload/
           zip -r ../../BigaTycoon-unsigned.ipa Payload
 
       - name: Upload unsigned IPA artifact
