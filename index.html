@@ -560,4 +560,17 @@ SFX.cheer = function(){
   });
 };
 </script>
+<script>
+const CHEER_EL = new Audio("sounds/cheer.wav");
+CHEER_EL.preload = "auto";
+SFX.cheer = function(){
+  if(!window.snd || window.masterVol <= 0) return;
+  try {
+    CHEER_EL.pause();
+    CHEER_EL.currentTime = 0;
+    CHEER_EL.volume = Math.min(1, Math.max(0.02, window.masterVol * 3.5));
+    CHEER_EL.play().catch(()=>{});
+  } catch(e){}
+};
+</script>
 </body></html>
