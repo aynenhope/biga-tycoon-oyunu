@@ -615,13 +615,13 @@ window.playItemSfx = function(name, type){
 };
 </script>
 <script>
-const ADMOB_REWARD_ID_ANDROID = "ca-app-pub-3940256099942544/5224354917";
-const ADMOB_REWARD_ID_IOS     = "ca-app-pub-3940256099942544/1712485313";
+const ADMOB_REWARD_ID_ANDROID = "ca-app-pub-9660775299086866/3716233664";
+const ADMOB_REWARD_ID_IOS     = "ca-app-pub-9660775299086866/8007219507";
 
 window.addEventListener("DOMContentLoaded", async () => {
   try {
     if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
-      await window.Capacitor.Plugins.AdMob.initialize({ initializeForTesting: true });
+      await window.Capacitor.Plugins.AdMob.initialize({ initializeForTesting: false });
     }
   } catch (e) {}
 });
