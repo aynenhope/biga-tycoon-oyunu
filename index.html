@@ -614,47 +614,160 @@ window.playItemSfx = function(name, type){
   if(_origPlayItemSfx) _origPlayItemSfx(name, type);
 };
 </script>
+<!-- BIGA_TYCOON_ALL_HELPERS_SFX_AND_ADMOB_START -->
 <script>
-const ADMOB_REWARD_ID_ANDROID = "ca-app-pub-9660775299086866/3716233664";
-const ADMOB_REWARD_ID_IOS     = "ca-app-pub-9660775299086866/8007219507";
+(function(){
+  // Tüm yardımcı kategorilerine özel frekans, dalga formu ve tını haritası
+  const AUDIO_MAP = [
+    { keys: ["kahveci","çay","ramen","böre","tatlı","midye"], notes: [523.25, 659.25, 783.99], wave: "sine", dur: 0.12, step: 0.05, filter: 2400 },
+    { keys: ["traktör","usta","mühendis","fabrika","lojistik","sendika","kaptan","restorasyon"], notes: [164.81, 220.00, 277.18], wave: "sawtooth", dur: 0.15, step: 0.06, filter: 1200 },
+    { keys: ["pazarcı","esnaf","metrobüs","kurye","tüccar","borsa","fintech","baron"," hedge","kurdu"], notes: [587.33, 880.00, 1174.66], wave: "triangle", dur: 0.11, step: 0.045, filter: 3000 },
+    { keys: ["öğrenci","çomü","iibf","gazeteci","rehber","fenomen","magazin","prodüktör","küratör","yapımcı"], notes: [440.00, 554.37, 659.25, 880.00], wave: "sine", dur: 0.10, step: 0.04, filter: 2800 },
+    { keys: ["belediye","iş insanı","yönetici","müdür","avukat","sosyete","lobi","ceo","lord","mimar","imparator","prenslik","kraliyet"], notes: [392.00, 523.25, 659.25, 783.99, 1046.50], wave: "triangle", dur: 0.16, step: 0.055, filter: 2200 },
+    { keys: ["yapay","süper zeka","robot","uzay"], notes: [880.00, 1318.51, 1760.00, 2637.02], wave: "square", dur: 0.09, step: 0.035, filter: 4000 }
+  ];
 
-window.addEventListener("DOMContentLoaded", async () => {
-  try {
-    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
-      await window.Capacitor.Plugins.AdMob.initialize({ initializeForTesting: false });
-    }
-  } catch (e) {}
-});
-
-const _webOpenAd = window.openAd;
-window.openAd = async function(type) {
-  const isNative = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
-  const AdMob = isNative && window.Capacitor.Plugins ? window.Capacitor.Plugins.AdMob : null;
-
-  if (!AdMob) {
-    if (_webOpenAd) _webOpenAd(type);
-    return;
+  function strHash(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return Math.abs(h);
   }
 
-  if (adRunning) return;
-  adRunning = true;
-  try {
-    const isIOS = window.Capacitor.getPlatform() === "ios";
-    await AdMob.prepareRewardVideoAd({
-      adId: isIOS ? ADMOB_REWARD_ID_IOS : ADMOB_REWARD_ID_ANDROID
-    });
-    const reward = await AdMob.showRewardVideoAd();
-    adRunning = false;
-    if (reward) {
-      SFX.goal();
-      if (type === "2x") window.S.ad = Date.now() + 60000;
-      else { const { cps, cp } = st(); window.S.m += Math.max(100, Math.round(cps * 30 + cp * 35)); }
-      upd();
-    }
-  } catch (err) {
-    adRunning = false;
-    if (_webOpenAd) _webOpenAd(type);
+  window.playHelperUniqueSound = function(name, bonusVal) {
+    try {
+      if (window.snd === false) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      window.__btHelperAudioCtx = window.__btHelperAudioCtx || new AC();
+      const ac = window.__btHelperAudioCtx;
+      if (ac.state === "suspended") ac.resume();
+
+      const raw = String(name || "yardimci");
+      const low = raw.toLowerCase();
+      const h = strHash(raw);
+      let cfg = AUDIO_MAP[h % AUDIO_MAP.length];
+      for (const m of AUDIO_MAP) {
+        if (m.keys.some(k => low.includes(k))) { cfg = m; break; }
+      }
+
+      const detune = (0.90 + ((h % 20) / 100)) * (1 + Math.min(0.35, Number(bonusVal || 0) * 0.2));
+      const vol = Math.min(0.40, ((typeof window.masterVol === "number" ? window.masterVol : 0.14) * 1.35));
+      const now = ac.currentTime;
+
+      const lp = ac.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(cfg.filter, now);
+      lp.connect(ac.destination);
+
+      cfg.notes.forEach((f, i) => {
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        const t0 = now + i * cfg.step;
+        const freq = f * detune;
+        osc.type = (i === cfg.notes.length - 1) ? "sine" : cfg.wave;
+        osc.frequency.setValueAtTime(freq, t0);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.025, t0 + cfg.dur);
+
+        g.gain.setValueAtTime(0.0008, t0);
+        g.gain.linearRampToValueAtTime(vol, t0 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0008, t0 + cfg.dur);
+
+        osc.connect(g);
+        g.connect(lp);
+        osc.start(t0);
+        osc.stop(t0 + cfg.dur + 0.02);
+      });
+    } catch (_) {}
+  };
+
+  // Yardımcılar sekmesindeki tıklamaları yakalar ve yardımcı sesini çalar
+  function bindShopHelperClicks() {
+    const shop = document.getElementById("shop");
+    if (!shop || shop.__btHelperAudioBound) return;
+    shop.__btHelperAudioBound = true;
+    shop.addEventListener("click", (ev) => {
+      const t1 = document.getElementById("t1");
+      if (!t1 || !t1.classList.contains("act")) return;
+      const btn = ev.target.closest("button");
+      if (!btn) return;
+      const card = btn.closest(".card, .row, .item, div");
+      const txt = card ? card.innerText : btn.innerText;
+      const zObj = (Array.isArray(window.Z) && typeof window.S !== "undefined") ? window.Z[window.S.zi] : null;
+      const sList = (zObj && Array.isArray(zObj.s)) ? zObj.s : [];
+      const found = sList.find(it => {
+        const nm = Array.isArray(it) ? String(it[0] || "") : String(it || "");
+        const cl = nm.replace(/^[^\p{L}\p{N}]+/u, "").trim();
+        return cl && txt.includes(cl.slice(0, Math.min(10, cl.length)));
+      });
+      window.playHelperUniqueSound(found ? found[0] : txt.slice(0, 32), found ? found[3] : 0.25);
+    }, true);
   }
-};
+
+  document.addEventListener("DOMContentLoaded", bindShopHelperClicks);
+  if (document.readyState !== "loading") bindShopHelperClicks();
+
+  // Gerçek AdMob Ödüllü Reklam Yönetimi
+  const AND_REWARD = "ca-app-pub-9660775299086866/3716233664";
+  const IOS_REWARD = "ca-app-pub-9660775299086866/8007219507";
+  let adMobInitDone = false;
+
+  window.openAd = async function(type) {
+    const cap = window.Capacitor;
+    const isNat = !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
+    const AdMob = isNat && cap.Plugins ? cap.Plugins.AdMob : null;
+
+    if (!AdMob) {
+      if (typeof adRunning !== "undefined" && adRunning) return;
+      adRunning = true;
+      if (typeof SFX !== "undefined" && SFX.ad) SFX.ad();
+      const sp = (typeof ADS !== "undefined" && ADS.length) ? ADS[Math.floor(Math.random() * ADS.length)] : { em:"📺", h:"Sponsorlu Reklam", d:"Ödül hazırlanıyor..." };
+      const eE = document.getElementById("adEmoji"), eH = document.getElementById("adHead"), eD = document.getElementById("adDesc"), eP = document.getElementById("adProg"), eS = document.getElementById("adSec"), eM = document.getElementById("mAd");
+      if (eE) eE.textContent = sp.em; if (eH) eH.textContent = sp.h; if (eD) eD.textContent = sp.d; if (eP) eP.style.width = "0%"; if (eS) eS.textContent = "Ödül için 5 saniye kaldı..."; if (eM) eM.style.display = "flex";
+      let left = 5;
+      const iv = setInterval(() => {
+        left--;
+        if (eP) eP.style.width = ((5 - left) * 20) + "%";
+        if (eS) eS.textContent = left > 0 ? ("Ödül için " + left + " saniye kaldı...") : "Ödül Tanımlandı! ✅";
+        if (left <= 0) {
+          clearInterval(iv);
+          setTimeout(() => {
+            if (eM) eM.style.display = "none";
+            adRunning = false;
+            if (typeof SFX !== "undefined" && SFX.goal) SFX.goal();
+            if (type === "2x") window.S.ad = Date.now() + 60000;
+            else if (typeof st === "function") { const { cps, cp } = st(); window.S.m += Math.max(100, Math.round(cps * 30 + cp * 35)); }
+            if (typeof upd === "function") upd();
+          }, 400);
+        }
+      }, 1000);
+      return;
+    }
+
+    if (typeof adRunning !== "undefined" && adRunning) return;
+    adRunning = true;
+    try {
+      if (!adMobInitDone) {
+        await AdMob.initialize({ initializeForTesting: false });
+        adMobInitDone = true;
+      }
+      const isIOS = typeof cap.getPlatform === "function" && cap.getPlatform() === "ios";
+      await AdMob.prepareRewardVideoAd({ adId: isIOS ? IOS_REWARD : AND_REWARD, isTesting: false });
+      const rew = await AdMob.showRewardVideoAd();
+      adRunning = false;
+      if (rew) {
+        if (typeof SFX !== "undefined" && SFX.goal) SFX.goal();
+        if (type === "2x") window.S.ad = Date.now() + 60000;
+        else if (typeof st === "function") { const { cps, cp } = st(); window.S.m += Math.max(100, Math.round(cps * 30 + cp * 35)); }
+        if (typeof upd === "function") upd();
+      }
+    } catch (err) {
+      adRunning = false;
+      const newsEl = document.getElementById("news");
+      const msg = (err && (err.message || err.errorMessage)) ? (err.message || err.errorMessage) : "Reklam hazırlanıyor";
+      if (newsEl) newsEl.textContent = "📺 AdMob Durumu: " + msg;
+    }
+  };
+})();
 </script>
+<!-- BIGA_TYCOON_ALL_HELPERS_SFX_AND_ADMOB_END -->
 </body></html>
