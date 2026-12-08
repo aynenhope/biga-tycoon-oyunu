@@ -9,30 +9,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 20
+        with: { node-version: 20 }
       - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
+        with: { distribution: temurin, java-version: 21 }
       - run: npm install && npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
-        with:
-          name: BigaTycoon-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+        with: { name: BigaTycoon-Android-APK, path: android/app/build/outputs/apk/debug/app-debug.apk }
   ios:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 20
+        with: { node-version: 20 }
       - run: npm install && rm -rf ios && npx cap add ios
       - run: /usr/libexec/PlistBuddy -c "Add :GADApplicationIdentifier string ca-app-pub-9660775299086866~9396322793" ios/App/App/Info.plist || true
       - run: npx cap sync ios
-      - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR=$PWD/out && mkdir -p Payload && cp -r out/App.app Payload/ && zip -r BigaTycoon-iOS.ipa Payload
+      - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=SN INFLUENCE_BUILD_DIR=$PWD/out && mkdir -p Payload && cp -r out/App.app Payload/ && zip -r BigaTycoon-iOS.ipa Payload
       - uses: actions/upload-artifact@v4
-        with:
-          name: BigaTycoon-iOS-IPA
-          path: BigaTycoon-iOS.ipa
+        with: { name: BigaTycoon-iOS-IPA, path: BigaTycoon-iOS.ipa }
