@@ -2,7 +2,7 @@
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [ "main" ]
   workflow_dispatch:
 
 jobs:
@@ -10,64 +10,38 @@ jobs:
     runs-on: macos-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Install npm dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+      - name: Install dependencies
+        run: npm install
 
-      - name: Setup Capacitor iOS & CocoaPods
+      - name: Add or Sync iOS
         run: |
           if [ ! -d "ios/App" ]; then
             npx cap add ios
           else
             npx cap sync ios
           fi
-          if [ -f "ios/App/Podfile" ]; then
-            (cd ios/App && pod install)
-          fi
-          ls -la ios/App
 
-      - name: Build iOS project and package IPA
-        working-directory: ios/App
+      - name: Install Pods
         run: |
-          if [ -d "App.xcworkspace" ]; then
-            xcodebuild -workspace App.xcworkspace \
-              -scheme App \
-              -configuration Debug \
-              -sdk iphoneos \
-              -derivedDataPath build \
-              CODE_SIGNING_ALLOWED=NO \
-              CODE_SIGNING_REQUIRED=NO
-          elif [ -d "App/App.xcodeproj" ]; then
-            xcodebuild -project App/App.xcodeproj \
-              -scheme App \
-              -configuration Debug \
-              -sdk iphoneos \
-              -derivedDataPath build \
-              CODE_SIGNING_ALLOWED=NO \
-              CODE_SIGNING_REQUIRED=NO
-          else
-            echo "Ne App.xcworkspace ne de App.xcodeproj bulundu. ios/App icerigi:"
-            ls -laR .
-            exit 1
-          fi
-          mkdir -p Payload
-          cp -r build/Build/Products/Debug-iphoneos/App.app Payload/
-          zip -r ../../BigaTycoon-unsigned.ipa Payload
+          cd ios/App
+          pod install
 
-      - name: Upload unsigned IPA artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: BigaTycoon-unsigned-ipa
-          path: BigaTycoon-unsigned.ipa
+      - name: Build iOS
+        run: |
+          cd ios/App
+          ls -la
+          xcodebuild -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
