@@ -82,7 +82,7 @@ body.phone-mode .main-grid{grid-template-columns:1fr}
   </div>
 </div>
 <div class="modal" id="mSet" style="z-index:130"><div class="ad-box" style="max-width:360px"><h3 style="color:#f8fafc;margin-bottom:12px">⚙️ Oyun Ayarları</h3><div style="background:rgba(255,255,255,0.04);padding:12px;border-radius:14px;margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px"><span>🔊 Ses Seviyesi</span><strong id="volLbl" style="color:#fbbf24">%80</strong></div><input type="range" min="0" max="100" value="80" style="width:100%;accent-color:#f59e0b;cursor:pointer" oninput="setVol(this.value)"></div><button type="button" class="pro-btn p-sec" onclick="snd=!snd;document.getElementById('volLbl').textContent=snd?'%'+Math.round(masterVol*100):'Kapalı 🔇'">🔇 Sesi Kapat / Aç</button><button type="button" class="pro-btn p-primary" style="margin:0" onclick="document.getElementById('mSet').style.display='none'">Tamam</button></div></div>
-<div class="modal" id="mAuth" style="z-index:130"><div class="ad-box" style="max-width:370px"><h3 style="font-size:18px;font-weight:800;color:#f8fafc;margin-bottom:4px">Hesap & Bulut Kayıt</h3><p style="font-size:11px;color:#94a3b8;margin-bottom:14px">İlerlemeni tüm cihazlarda korumak için giriş yap:</p><button type="button" class="pro-btn" style="background:#ffffff;color:#0f172a;font-size:12px;padding:11px" onclick="loginGoogle()">Google Hesabı ile Devam Et</button><div style="font-size:10px;color:#64748b;margin:6px 0 10px;text-transform:uppercase;letter-spacing:1px">veya kullanıcı bilgileriyle</div><input id="auMail" class="pro-inp" type="text" placeholder="Kullanıcı adı veya E-posta"><input id="auPass" class="pro-inp" type="password" placeholder="Şifre (en az 6 karakter)"><div style="display:flex;gap:8px;margin-bottom:10px"><button type="button" class="pro-btn p-primary" style="flex:1;margin:0;padding:11px" onclick="loginMail(false)">Giriş Yap</button><button type="button" class="pro-btn p-sec" style="flex:1;margin:0;padding:11px" onclick="loginMail(true)">Üye Ol</button></div><div id="auStat" style="font-size:11px;color:#34d399;margin-bottom:10px;font-weight:600">Durum: Misafir</div><button type="button" id="btnOut" class="pro-btn" style="display:none;background:#ef4444;color:#fff;padding:10px;font-size:12px" onclick="logoutCloud()">Oturumu Kapat</button><button type="button" class="pro-btn p-ghost" style="margin:0" onclick="document.getElementById('mAuth').style.display='none'">Vazgeç ve Geri Dön</button></div></div>
+<div class="modal" id="mAuth" style="z-index:130"><div class="ad-box" style="max-width:370px"><h3 style="font-size:18px;font-weight:800;color:#f8fafc;margin-bottom:4px">Hesap & Bulut Kayıt</h3><p style="font-size:11px;color:#94a3b8;margin-bottom:14px">İlerlemeni tüm cihazlarda korumak için giriş yap:</p><button type="button" class="pro-btn" style="background:#ffffff;color:#0f172a;font-size:12px;padding:11px" onclick="loginGoogle()">Google Hesabı ile Devam Et</button><div style="font-size:10px;color:#64748b;margin:6px 0 10px;text-transform:uppercase;letter-spacing:1px">veya kullanıcı bilgileriyle</div><input id="auMail" class="pro-inp" type="text" placeholder="Kullanıcı adı veya E-posta"><input id="auPass" class="pro-inp" type="password" placeholder="Şifre (en az 6 karakter)"><label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#e2e8f0;margin:2px 0 11px;cursor:pointer;text-align:left"><input id="auRem" type="checkbox" checked style="width:16px;height:16px;accent-color:#f59e0b;cursor:pointer"> <span>Beni Hatırla (Bilgilerimi kaydet)</span></label><div style="display:flex;gap:8px;margin-bottom:10px"><button type="button" class="pro-btn p-primary" style="flex:1;margin:0;padding:11px" onclick="loginMail(false)">Giriş Yap</button><button type="button" class="pro-btn p-sec" style="flex:1;margin:0;padding:11px" onclick="loginMail(true)">Üye Ol</button></div><div id="auStat" style="font-size:11px;color:#34d399;margin-bottom:10px;font-weight:600">Durum: Misafir</div><button type="button" id="btnOut" class="pro-btn" style="display:none;background:#ef4444;color:#fff;padding:10px;font-size:12px" onclick="logoutCloud()">Oturumu Kapat</button><button type="button" class="pro-btn p-ghost" style="margin:0" onclick="document.getElementById('mAuth').style.display='none'">Vazgeç ve Geri Dön</button></div></div>
 <div class="modal" id="mLux" style="z-index:150;background:rgba(2,6,23,0.88)"><div class="galaxy-stage" id="galStage"></div><div class="sun-rays" id="ray1"></div><div class="sun-rays-2" id="ray2"></div><div class="lux-card" id="luxBox"><div id="luxRank" style="display:inline-block;padding:3px 11px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:1.2px;margin-bottom:8px;background:rgba(251,191,36,0.18);color:#fde047">PRESTİJ SEVİYESİ I</div><div style="font-size:11px;letter-spacing:1.5px;color:#fde047;font-weight:800;margin-bottom:8px">✨ YENİ PRESTİJ EŞYASI ✨</div><div id="luxIcon" style="font-size:74px;margin:10px 0">⌚</div><h2 id="luxName" style="color:#fff;font-size:19px;margin-bottom:6px">Orjin Rolesk Saat</h2><p id="luxBonus" style="color:#34d399;font-size:13px;font-weight:700;margin-bottom:10px">+8% Popülerlik</p><div style="color:#fbbf24;font-size:16px;font-weight:900;margin-bottom:16px">🎊 Tebrikler! 🎊</div><button type="button" class="pro-btn p-primary" style="margin:0" onclick="document.getElementById('mLux').style.display='none';if(document.getElementById('galLayer'))document.getElementById('galLayer').style.display='none'">Tebrikler! 🎉</button></div></div>
 <div class="modal" id="mMap"><h2 style="color:#fbbf24;margin-bottom:10px">🗺️ Dünya İmparatorluk Haritası</h2><div id="mList" style="width:100%;max-width:440px;max-height:66vh;overflow-y:auto"></div><button onclick="document.getElementById('mMap').style.display='none'" class="btn-s" style="margin-top:10px">Kapat</button></div>
 <div class="modal" id="mTr"><div id="trR" style="color:#cbd5e1"></div><h2 id="trT" style="color:#fbbf24;margin:8px 0"></h2><div id="trE" style="font-size:52px">🚐</div><div id="trB" style="color:#34d399;margin-top:8px;font-weight:700"></div></div>
@@ -363,6 +363,27 @@ window.showLuxPop = function(item){
     el.style.setProperty("--ty",Math.round(Math.sin(ang)*dist)+"px");
     document.body.appendChild(el);setTimeout(()=>el.remove(),1300);
   }
+};
+</script>
+<script>
+window.addEventListener("DOMContentLoaded",()=>{
+  try {
+    const s = JSON.parse(localStorage.getItem("biga_rem_cred") || "null");
+    if(s && s.m){
+      document.getElementById("auMail").value = s.m;
+      document.getElementById("auPass").value = s.p || "";
+      document.getElementById("auRem").checked = true;
+    }
+  } catch(e){}
+});
+const _oldLoginMail = window.loginMail;
+window.loginMail = async function(isReg){
+  const m = document.getElementById("auMail").value.trim();
+  const p = document.getElementById("auPass").value;
+  const r = document.getElementById("auRem").checked;
+  if(r && m && p.length >= 6) localStorage.setItem("biga_rem_cred", JSON.stringify({m:m, p:p}));
+  else localStorage.removeItem("biga_rem_cred");
+  if(_oldLoginMail) await _oldLoginMail(isReg);
 };
 </script>
 </body></html>
