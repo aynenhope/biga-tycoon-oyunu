@@ -156,7 +156,7 @@ function showLuxPop(item){
     document.body.appendChild(el);setTimeout(()=>el.remove(),1200);
   }
 }
-function bShop(){const z=Z[window.S.zi],box=document.getElementById("shop");if(window.S.tab===0)box.innerHTML=z.u.map((x,i)=>`<div class="card"><div><h4>${x[0]} <span id="uc_${i}" style="color:#fbbf24">(0)</span></h4><p style="font-size:11px;color:#94a3b8">${x[1]}</p></div><button class="buy" id="ub_${i}" onclick="bU(${i})"></button></div>`).join("");else if(window.S.tab===1)box.innerHTML=z.s.map((x,i)=>`<div class="card"><div><h4>${x[0]} <span class="lvl-dots" id="sd_${i}"></span></h4><p style="font-size:11px;color:#94a3b8">${x[1]} <strong id="sl_${i}" style="color:#60a5fa">(Lv 0/4)</strong></p></div><button class="buy" style="background:#3b82f6;color:#fff" id="sb_${i}" onclick="bS(${i})"></button></div>`).join("");else if(window.S.tab===2)box.innerHTML=z.l.map((x,i)=>`<div class="card"><div><h4>${x[0]}</h4><p style="font-size:11px;color:#94a3b8">${x[1]}</p></div><button class="buy" style="background:#ec4899;color:#fff" id="lb_${i}" onpointerdown="SFX.cheer()" onclick="bL(${i})"></button></div>`).join("");else{const keys=Object.keys(bets);box.innerHTML=`<div class="card" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>⚽ Süper Lig İddaa (3 Maç • 1.85x)</strong><span style="font-size:11px;color:#fbbf24">${liveMatch?"⏱️ "+Math.min(90,liveMatch.sec*3)+"'":"Yenilenme: <span id='mTimer'>"+matchTimer+"sn</span> | "+keys.length+"/3"}</span></div>${matches.map(m=>`<div style="background:rgba(0,0,0,0.45);padding:7px;border-radius:12px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>🏠 ${tHtml(m.home)}</span><strong>${liveMatch&&liveMatch.scores[m.id]?liveMatch.scores[m.id][0]+" - "+liveMatch.scores[m.id][1]:"VS"}</strong><span>${tHtml(m.away)} ✈️</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px"><button class="bet-opt ${bets[m.id]==='1'?'sel':''}" onclick="selBet(${m.id},'1')">1 (${m.home.n})</button><button class="bet-opt ${bets[m.id]==='X'?'sel':''}" onclick="selBet(${m.id},'X')">X (Berabere)</button><button class="bet-opt ${bets[m.id]==='2'?'sel':''}" onclick="selBet(${m.id},'2')">2 (${m.away.n})</button></div></div>`).join("")}<button class="go" style="width:100%;padding:9px" onclick="startMatches()" ${!keys.length||liveMatch?"disabled":""}>${liveMatch?"Maçlar Canlı Oynanıyor...":"🎲 Maçları Başlat (Bahis: "+fmt(Math.floor(window.S.m*0.25))+" 🪙)"}</button></div><div class="card"><div><h4>📈 Borsa BIST-100 Hissesi</h4><p style="font-size:11px;color:#94a3b8">Fiyat: <strong id="stkP" style="color:#fbbf24">${stockPrice} 🪙</strong> | Elde: ${stockOwned}</p></div><div style="display:flex;gap:4px"><button class="buy" style="min-width:52px" onclick="if(window.S.m>=stockPrice){window.S.m-=stockPrice;stockOwned++;SFX.stock_buy();bShop()}">Al</button><button class="buy" style="min-width:52px;background:#ef4444;color:#fff" onclick="if(stockOwned>0){window.S.m+=stockPrice;stockOwned--;SFX.stock_sell();bShop()}">Sat</button></div></div>`}upd()}
+function bShop(){const z=Z[window.S.zi],box=document.getElementById("shop");if(window.S.tab===0)box.innerHTML=z.u.map((x,i)=>`<div class="card"><div><h4>${x[0]} <span id="uc_${i}" style="color:#fbbf24">(0)</span></h4><p style="font-size:11px;color:#94a3b8">${x[1]}</p></div><button class="buy" id="ub_${i}" onclick="bU(${i})"></button></div>`).join("");else if(window.S.tab===1)box.innerHTML=z.s.map((x,i)=>`<div class="card"><div><h4>${x[0]} <span class="lvl-dots" id="sd_${i}"></span></h4><p style="font-size:11px;color:#94a3b8">${x[1]} <strong id="sl_${i}" style="color:#60a5fa">(Lv 0/4)</strong></p></div><button class="buy" style="background:#3b82f6;color:#fff" id="sb_${i}" onclick="bS(${i})"></button></div>`).join("");else if(window.S.tab===2)box.innerHTML=z.l.map((x,i)=>`<div class="card"><div><h4>${x[0]}</h4><p style="font-size:11px;color:#94a3b8">${x[1]}</p></div><button class="buy" style="background:#ec4899;color:#fff" id="lb_${i}" onpointerdown="bL(${i})"></button></div>`).join("");else{const keys=Object.keys(bets);box.innerHTML=`<div class="card" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>⚽ Süper Lig İddaa (3 Maç • 1.85x)</strong><span style="font-size:11px;color:#fbbf24">${liveMatch?"⏱️ "+Math.min(90,liveMatch.sec*3)+"'":"Yenilenme: <span id='mTimer'>"+matchTimer+"sn</span> | "+keys.length+"/3"}</span></div>${matches.map(m=>`<div style="background:rgba(0,0,0,0.45);padding:7px;border-radius:12px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>🏠 ${tHtml(m.home)}</span><strong>${liveMatch&&liveMatch.scores[m.id]?liveMatch.scores[m.id][0]+" - "+liveMatch.scores[m.id][1]:"VS"}</strong><span>${tHtml(m.away)} ✈️</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px"><button class="bet-opt ${bets[m.id]==='1'?'sel':''}" onclick="selBet(${m.id},'1')">1 (${m.home.n})</button><button class="bet-opt ${bets[m.id]==='X'?'sel':''}" onclick="selBet(${m.id},'X')">X (Berabere)</button><button class="bet-opt ${bets[m.id]==='2'?'sel':''}" onclick="selBet(${m.id},'2')">2 (${m.away.n})</button></div></div>`).join("")}<button class="go" style="width:100%;padding:9px" onclick="startMatches()" ${!keys.length||liveMatch?"disabled":""}>${liveMatch?"Maçlar Canlı Oynanıyor...":"🎲 Maçları Başlat (Bahis: "+fmt(Math.floor(window.S.m*0.25))+" 🪙)"}</button></div><div class="card"><div><h4>📈 Borsa BIST-100 Hissesi</h4><p style="font-size:11px;color:#94a3b8">Fiyat: <strong id="stkP" style="color:#fbbf24">${stockPrice} 🪙</strong> | Elde: ${stockOwned}</p></div><div style="display:flex;gap:4px"><button class="buy" style="min-width:52px" onclick="if(window.S.m>=stockPrice){window.S.m-=stockPrice;stockOwned++;SFX.stock_buy();bShop()}">Al</button><button class="buy" style="min-width:52px;background:#ef4444;color:#fff" onclick="if(stockOwned>0){window.S.m+=stockPrice;stockOwned--;SFX.stock_sell();bShop()}">Sat</button></div></div>`}upd()}
 function sTab(t){window.S.tab=t;SFX.tab();[0,1,2,3].forEach(i=>document.getElementById("t"+i).classList.toggle("act",i===t));bShop()}
 function bU(i){const z=Z[window.S.zi],co=Math.round(z.u[i][2]*Math.pow(1.32,window.S.uc[i]||0));if(window.S.m>=co){window.S.m-=co;window.S.uc[i]=(window.S.uc[i]||0)+1;playItemSfx(z.u[i][0],0);upd()}}
 function bS(i){const z=Z[window.S.zi],lv=window.S.sl[i]||0;if(lv>=4)return;const co=Math.round(z.s[i][2]*Math.pow(1.75,lv));if(window.S.m>=co){window.S.m-=co;window.S.sl[i]=lv+1;playItemSfx(z.s[i][0],1);upd()}}
@@ -470,6 +470,53 @@ window.showLuxPop = function(item){
     el.style.setProperty("--tx",Math.round(Math.cos(ang)*dist)+"px");
     el.style.setProperty("--ty",Math.round(Math.sin(ang)*dist)+"px");
     document.body.appendChild(el);setTimeout(()=>el.remove(),1300);
+  }
+};
+</script>
+<script>
+window.masterVol = 0.045;
+window.setVol = function(v){
+  const n = Number(v);
+  window.masterVol = (n / 100) * 0.06;
+  window.snd = n > 0;
+  const lbl = document.getElementById("volLbl");
+  if(lbl) lbl.textContent = "%" + n;
+};
+
+window.playReal = function(file, fb){
+  if(!window.snd || window.masterVol <= 0) return;
+  if(typeof DECODED_BUF !== "undefined" && DECODED_BUF[file]){
+    try {
+      if(ctx.state==="suspended") ctx.resume();
+      const src = ctx.createBufferSource(), g = ctx.createGain();
+      src.buffer = DECODED_BUF[file];
+      g.gain.setValueAtTime(window.masterVol, ctx.currentTime);
+      src.connect(g); g.connect(ctx.destination);
+      src.start(0, (typeof TRIM_OFFSET !== "undefined" && TRIM_OFFSET[file]) ? TRIM_OFFSET[file] : 0);
+      return;
+    } catch(e){}
+  }
+  if(typeof RAW_AUDIO !== "undefined" && RAW_AUDIO[file]){
+    try {
+      const a = RAW_AUDIO[file];
+      a.pause();
+      a.currentTime = 0;
+      a.volume = Math.min(1, Math.max(0, window.masterVol));
+      a.play().catch(()=>{ if(fb) fb(); });
+      return;
+    } catch(e){}
+  }
+  if(fb) fb();
+};
+
+window.bL = function(i){
+  const z = Z[window.S.zi];
+  if(!window.S.lb[i] && window.S.m >= z.l[i][2]){
+    window.S.m -= z.l[i][2];
+    window.S.lb[i] = 1;
+    SFX.cheer();
+    window.showLuxPop(z.l[i]);
+    upd();
   }
 };
 </script>
