@@ -520,4 +520,44 @@ window.bL = function(i){
   }
 };
 </script>
+<script>
+window.masterVol = 0.018;
+window.setVol = function(v){
+  const n = Number(v);
+  window.masterVol = (n / 100) * 0.025;
+  window.snd = n > 0;
+  const lbl = document.getElementById("volLbl");
+  if(lbl) lbl.textContent = "%" + n;
+};
+
+SFX.cheer = function(){
+  if(!window.snd || window.masterVol <= 0) return;
+  if(ctx.state === "suspended") ctx.resume();
+  const now = ctx.currentTime;
+  const vol = window.masterVol * 1.6;
+  // 0.000 ms anlik alkis (multi-clap) + zafer akoru
+  for(let k=0; k<14; k++){
+    const t = now + k * 0.055;
+    const len = Math.floor(ctx.sampleRate * 0.045);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for(let i=0; i<len; i++) data[i] = (Math.random()*2-1) * Math.exp(-i/(len*0.35));
+    const src = ctx.createBufferSource(), flt = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = buf; flt.type = "bandpass"; flt.frequency.value = 1400 + (k%3)*450;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+    src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+    src.start(t);
+  }
+  [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx)=>{
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(freq, now + idx * 0.045);
+    g.gain.setValueAtTime(vol * 0.7, now + idx * 0.045);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.045 + 0.28);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(now + idx * 0.045); o.stop(now + idx * 0.045 + 0.29);
+  });
+};
+</script>
 </body></html>
