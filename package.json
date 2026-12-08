@@ -1,0 +1,28 @@
+{
+  "name": "tycoonapp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aynenhope/biga-tycoon-oyunu.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aynenhope/biga-tycoon-oyunu/issues"
+  },
+  "homepage": "https://github.com/aynenhope/biga-tycoon-oyunu#readme",
+  "dependencies": {
+    "@capacitor-community/admob": "^9.0.0",
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1"
+  }
+}

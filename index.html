@@ -614,4 +614,47 @@ window.playItemSfx = function(name, type){
   if(_origPlayItemSfx) _origPlayItemSfx(name, type);
 };
 </script>
+<script>
+const ADMOB_REWARD_ID_ANDROID = "ca-app-pub-3940256099942544/5224354917";
+const ADMOB_REWARD_ID_IOS     = "ca-app-pub-3940256099942544/1712485313";
+
+window.addEventListener("DOMContentLoaded", async () => {
+  try {
+    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+      await window.Capacitor.Plugins.AdMob.initialize({ initializeForTesting: true });
+    }
+  } catch (e) {}
+});
+
+const _webOpenAd = window.openAd;
+window.openAd = async function(type) {
+  const isNative = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
+  const AdMob = isNative && window.Capacitor.Plugins ? window.Capacitor.Plugins.AdMob : null;
+
+  if (!AdMob) {
+    if (_webOpenAd) _webOpenAd(type);
+    return;
+  }
+
+  if (adRunning) return;
+  adRunning = true;
+  try {
+    const isIOS = window.Capacitor.getPlatform() === "ios";
+    await AdMob.prepareRewardVideoAd({
+      adId: isIOS ? ADMOB_REWARD_ID_IOS : ADMOB_REWARD_ID_ANDROID
+    });
+    const reward = await AdMob.showRewardVideoAd();
+    adRunning = false;
+    if (reward) {
+      SFX.goal();
+      if (type === "2x") window.S.ad = Date.now() + 60000;
+      else { const { cps, cp } = st(); window.S.m += Math.max(100, Math.round(cps * 30 + cp * 35)); }
+      upd();
+    }
+  } catch (err) {
+    adRunning = false;
+    if (_webOpenAd) _webOpenAd(type);
+  }
+};
+</script>
 </body></html>
