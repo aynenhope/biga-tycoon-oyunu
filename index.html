@@ -573,4 +573,22 @@ SFX.cheer = function(){
   } catch(e){}
 };
 </script>
+<script>
+SFX.cheer = function(){
+  if(!window.snd) return;
+  if(ctx.state === "suspended") ctx.resume();
+  const now = ctx.currentTime;
+  const vol = Math.max(0.06, window.masterVol * 3);
+  [523.25, 659.25, 783.99, 1046.50].forEach((f, i)=>{
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(f, now + i * 0.04);
+    g.gain.setValueAtTime(vol, now + i * 0.04);
+    g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.04 + 0.35);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(now + i * 0.04); o.stop(now + i * 0.04 + 0.36);
+  });
+  noise(0.55, 1600, vol * 0.9);
+};
+</script>
 </body></html>
