@@ -1,0 +1,189 @@
+﻿<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Biga'dan Zirveye Tycoon</title><style>
+:root{--bg1:#064e3b;--bg2:#022c22;--card:#065f46cc;--acc:#fbbf24;--acc2:#34d399}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;user-select:none}
+body{background:radial-gradient(circle at top,var(--bg1),var(--bg2));color:#f8fafc;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:12px;transition:background .8s}
+.app{width:100%;max-width:960px;min-height:86vh;background:rgba(8,14,26,0.65);backdrop-filter:blur(14px);border-radius:30px;border:1px solid rgba(255,255,255,0.12);box-shadow:0 24px 60px rgba(0,0,0,0.55);display:flex;flex-direction:column;overflow:hidden;transition:all .3s}
+.main-grid{display:grid;grid-template-columns:1fr 1.15fr;flex:1;overflow:hidden}
+@media(max-width:760px){body{padding:0}.app{border-radius:0;min-height:100vh}.main-grid{grid-template-columns:1fr}}
+body.phone-mode{background:#020408;padding:14px}
+body.phone-mode .app{max-width:390px;min-height:820px;height:820px;border:10px solid #334155;border-radius:38px}
+body.phone-mode .main-grid{grid-template-columns:1fr}
+.top{padding:12px 16px;background:rgba(0,0,0,0.35);border-bottom:1px solid rgba(255,255,255,0.08)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;gap:6px}
+.pill{background:rgba(255,255,255,0.12);border:1px solid var(--acc);color:var(--acc);padding:5px 12px;border-radius:99px;font-weight:800;font-size:12px}
+.btn-s{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:6px 11px;border-radius:99px;font-weight:700;font-size:11px;cursor:pointer}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.box{background:rgba(0,0,0,0.35);padding:8px;border-radius:16px;text-align:center;border:1px solid rgba(255,255,255,0.06)}
+.lbl{font-size:10px;color:#cbd5e1}.val{font-size:15px;font-weight:800}
+.news{background:rgba(0,0,0,0.45);color:#fef08a;padding:7px 12px;font-size:11px;text-align:center;font-weight:600;border-bottom:1px solid rgba(255,255,255,0.06)}
+.mid{padding:14px 16px;text-align:center;display:flex;flex-direction:column;justify-content:center;border-right:1px solid rgba(255,255,255,0.07)}
+.bar{height:9px;background:rgba(0,0,0,0.4);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .1s}
+.coin{width:118px;height:118px;margin:0 auto;border-radius:50%;border:5px solid var(--acc);background:radial-gradient(circle at 30% 30%,#fef08a,var(--acc));font-size:48px;cursor:pointer;box-shadow:0 0 32px rgba(251,191,36,0.45)}
+.coin:active{transform:scale(.91)}
+.dest{margin-top:12px;background:rgba(0,0,0,0.42);border:1px solid rgba(255,255,255,0.14);padding:10px 12px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;text-align:left;font-size:11px}
+.go{background:linear-gradient(90deg,var(--acc),var(--acc2));border:none;color:#052e16;padding:9px 13px;border-radius:14px;font-weight:900;font-size:11px;cursor:pointer}
+.go:disabled{background:#334155;color:#64748b;cursor:not-allowed}
+.ads{display:flex;gap:8px;margin-top:9px}
+.ad{flex:1;padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.09);color:#fde047;font-weight:700;font-size:11px;cursor:pointer}
+.right-pane{display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:flex;background:rgba(0,0,0,0.4);border-bottom:1px solid rgba(255,255,255,0.08)}
+.tab{flex:1;padding:11px 4px;background:0;border:0;color:#cbd5e1;font-weight:700;font-size:12px;cursor:pointer;border-bottom:3px solid transparent}
+.tab.act{color:#fff;border-color:var(--acc);background:rgba(255,255,255,0.07)}
+.shop{flex:1;padding:12px;overflow-y:auto;max-height:62vh}
+body.phone-mode .shop{max-height:40vh}
+.card{background:var(--card);border:1px solid rgba(255,255,255,0.1);padding:10px 12px;border-radius:18px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.buy{background:var(--acc2);border:0;color:#052e16;padding:8px 12px;border-radius:12px;font-weight:800;font-size:11px;cursor:pointer;min-width:84px}
+.buy:disabled{background:#334155;color:#64748b;cursor:not-allowed}
+.lvl-dots{display:inline-flex;gap:3px;margin-left:4px}.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.25)}.dot.on{background:var(--acc)}
+.bet-opt{padding:7px 4px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.5);color:#fff;border-radius:10px;font-size:10px;font-weight:700;cursor:pointer}
+.bet-opt.sel{background:var(--acc);color:#000}
+.modal{position:fixed;inset:0;background:rgba(3,6,12,0.96);z-index:99;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.mcard{width:100%;max-width:440px;background:#1e293b;padding:11px 14px;border-radius:16px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.ad-box{width:100%;max-width:380px;background:#1e293b;border:2px solid #fbbf24;border-radius:26px;padding:22px}
+.fl{position:fixed;pointer-events:none;font-weight:900;color:#fde047;animation:up .7s forwards;z-index:99}@keyframes up{to{opacity:0;transform:translateY(-50px)}}
+</style></head><body>
+<div class="modal" id="mMap"><h2 style="color:#fbbf24;margin-bottom:10px">🗺️ Dünya İmparatorluk Haritası</h2><div id="mList" style="width:100%;max-width:440px;max-height:66vh;overflow-y:auto"></div><button onclick="document.getElementById('mMap').style.display='none'" class="btn-s" style="margin-top:10px">Kapat</button></div>
+<div class="modal" id="mTr"><div id="trR" style="color:#cbd5e1"></div><h2 id="trT" style="color:#fbbf24;margin:8px 0"></h2><div id="trE" style="font-size:52px">🚐</div><div id="trB" style="color:#34d399;margin-top:8px;font-weight:700"></div></div>
+<div class="modal" id="mAd"><div class="ad-box"><div style="font-size:11px;color:#94a3b8;margin-bottom:6px">SPONSORLU ÖDÜLLÜ REKLAM</div><div id="adEmoji" style="font-size:48px;margin:8px 0">🚀</div><h3 id="adHead" style="color:#fbbf24">Biga Grup VIP Seyahat!</h3><p id="adDesc" style="font-size:12px;color:#cbd5e1;margin:8px 0 14px">Şehirlerarası yolculuklarda konforun adresi!</p><div class="bar"><div class="fill" id="adProg"></div></div><div id="adSec" style="font-size:13px;font-weight:800;color:#34d399">Ödül için 5 saniye kaldı...</div></div></div>
+<div class="app"><div class="top"><div class="row"><div class="pill" id="locP">🇹🇷 Biga (1x)</div><div style="display:flex;gap:5px"><button class="btn-s" onclick="document.body.classList.toggle('phone-mode')">📱 Mobil</button><button class="btn-s" onclick="snd=!snd;this.textContent=snd?'🔊':'🔇'">🔊</button><button class="btn-s" onclick="openM()">🗺️ Harita</button><button class="btn-s" style="background:#d97706" onclick="toggleAdm()">🛠️ Admin</button></div></div><div class="hud"><div class="box"><div class="lbl">Cüzdan</div><div class="val" style="color:#fbbf24" id="vM">0</div></div><div class="box"><div class="lbl">Gelir/Sn</div><div class="val" style="color:#34d399" id="vP">0/s</div></div><div class="box"><div class="lbl">Güç</div><div class="val" style="color:#f472b6" id="vG">1.0x</div></div></div></div><div id="admBar" style="display:none;background:#1e1b4b;border-bottom:2px solid #f59e0b;padding:7px 12px;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:11px">
+  <strong style="color:#fbbf24">🛠️ ADMIN:</strong>
+  <button class="btn-s" onclick="admZone(-1)">◀ Önceki Şehir</button>
+  <button class="btn-s" onclick="admZone(1)">Sonraki Şehir ▶</button>
+  <button class="btn-s" style="background:#10b981;color:#052e16" onclick="S.m+=1e8;upd()">+100M 🪙</button>
+  <button class="btn-s" style="background:#f59e0b;color:#000" onclick="S.m=1e15;upd()">Max Para</button>
+  <button class="btn-s" style="background:#ef4444" onclick="localStorage.removeItem('biga_v16');location.reload()">Sıfırla</button>
+</div><div class="news" id="news">📰 Biga meydanında sıfırdan zirveye yolculuk başladı!</div><div class="main-grid"><div class="mid"><div class="bar"><div class="fill" id="fFill"></div></div><button class="coin" id="cBtn">💰</button><div id="cLbl" style="margin-top:7px;font-weight:700;font-size:12px">Tık: +1 🪙</div><div class="dest"><div><span style="color:#cbd5e1">Sıradaki Durak:</span><br><strong id="dName" style="color:#fde047">Çanakkale Merkez</strong><br><span id="dTic">🚐 Biga Grup Çanakkale Minibüs Bileti</span></div><button class="go" id="dBtn" onclick="goNext()">3.2B 🪙 Al</button></div><div class="ads"><button class="ad" id="btnAd2x" onclick="openAd('2x')">📺 Reklam: 60sn 2x Hız</button><button class="ad" onclick="openAd('cash')">📺 Reklam: +100 / Nakit</button></div></div><div class="right-pane"><div class="tabs"><button class="tab act" id="t0" onclick="sTab(0)">🏢 İşletme</button><button class="tab" id="t1" onclick="sTab(1)">🤝 Yardımcılar</button><button class="tab" id="t2" onclick="sTab(2)">💎 Lüks</button><button class="tab" id="t3" onclick="sTab(3)">⚽ Bahis & Borsa</button></div><div class="shop" id="shop"></div></div></div></div>
+<script>
+const ctx=new(window.AudioContext||window.webkitAudioContext)();let snd=true;
+function tone(f,t="sine",d=0.1,v=0.1,delay=0){if(!snd)return;if(ctx.state==="suspended")ctx.resume();const now=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=t;o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(v,now);g.gain.exponentialRampToValueAtTime(0.001,now+d);o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+d)}
+function noise(dur=0.35,freq=2500,vol=0.09){if(!snd)return;if(ctx.state==="suspended")ctx.resume();const len=ctx.sampleRate*dur,buf=ctx.createBuffer(1,len,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<len;i++)data[i]=Math.random()*2-1;const src=ctx.createBufferSource(),flt=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=buf;flt.type="bandpass";flt.frequency.value=freq;g.gain.setValueAtTime(vol,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);src.connect(flt);flt.connect(g);g.connect(ctx.destination);src.start()}
+function playReal(file,fb){if(!snd)return;const a=new Audio("sounds/"+file+".mp3");a.volume=0.8;a.play().catch(()=>{if(fb)fb()})}
+const SFX={
+  coin:()=>playReal("coin",()=>tone(1050,"sine",0.05,0.05)),
+  tea:()=>playReal("tea",()=>[0,0.09,0.18].forEach((d,i)=>tone(2400+(i%2)*350,"sine",0.07,0.08,d))),
+  hammer:()=>playReal("hammer",()=>{tone(180,"triangle",0.08,0.18);tone(1150,"square",0.18,0.1,0.01)}),
+  grill:()=>playReal("grill",()=>noise(0.45,3400,0.12)),
+  bakery:()=>playReal("bakery",()=>tone(1800,"sine",0.2,0.09)),
+  ferry:()=>playReal("ferry",()=>tone(110,"sawtooth",0.6,0.14)),
+  car:()=>playReal("car",()=>tone(160,"sawtooth",0.4,0.12)),
+  scooter:()=>playReal("scooter",()=>tone(420,"square",0.2,0.08)),
+  tech:()=>playReal("tech",()=>tone(1400,"sine",0.15,0.08)),
+  rocket:()=>playReal("rocket",()=>noise(0.6,600,0.15)),
+  buy:()=>playReal("buy",()=>{tone(560,"triangle",0.08,0.11);tone(840,"sine",0.14,0.11,0.06)}),
+  sup:()=>playReal("sup",()=>[440,554,659].forEach((f,i)=>tone(f,"triangle",0.14,0.09,i*0.05))),
+  lux:()=>playReal("lux",()=>[880,1108,1318].forEach((f,i)=>tone(f,"sine",0.18,0.08,i*0.04))),
+  ticket:()=>playReal("ticket",()=>tone(1550,"square",0.09,0.09)),
+  vehicle:(em)=>playReal(em==="✈️"||em==="🚀"?"plane":em==="🚇"||em==="🚄"?"train":em==="🚗"?"car":em==="🛥️"?"ferry":"bus",()=>tone(135,"sawtooth",0.45,0.12)),
+  whistle:()=>playReal("whistle",()=>tone(2900,"sine",0.35,0.13)),
+  goal:()=>playReal("goal",()=>[523,659,784,1046].forEach((n,i)=>tone(n,"triangle",0.25,0.14,i*0.09))),
+  lose:()=>playReal("lose",()=>tone(200,"sawtooth",0.4,0.11)),
+  tab:()=>playReal("tab",()=>tone(600,"sine",0.04,0.04)),
+  map:()=>playReal("map",()=>tone(400,"triangle",0.08,0.06)),
+  fever:()=>playReal("fever",()=>tone(950,"sine",0.35,0.12)),
+  ad:()=>playReal("ad",()=>tone(850,"sine",0.25,0.1)),
+  stock_buy:()=>playReal("stock_buy",()=>tone(700,"triangle",0.1,0.1)),
+  stock_sell:()=>playReal("stock_sell",()=>tone(1100,"sine",0.12,0.1))
+};
+function playItemSfx(name,type){
+  const n=name.toLowerCase();
+  if(n.includes("çay")||n.includes("kahve")||n.includes("starbaks"))SFX.tea();
+  else if(n.includes("traktör")||n.includes("tamir")||n.includes("galeri")||n.includes("inşaat"))SFX.hammer();
+  else if(n.includes("köfte")||n.includes("döner")||n.includes("midye")||n.includes("kokoreç")||n.includes("kafe"))SFX.grill();
+  else if(n.includes("tatlı"))SFX.bakery();
+  else if(n.includes("feribot")||n.includes("yat")||n.includes("yelkenli"))SFX.ferry();
+  else if(n.includes("araba")||n.includes("şahin")||n.includes("tofaşk")||n.includes("taksi"))SFX.car();
+  else if((n.includes("mobilet")||n.includes("cg"))||n.includes("götür"))SFX.scooter();
+  else if(n.includes("yapay")||n.includes("robot")||n.includes("android"))SFX.tech();
+  else if(n.includes("uzay")||n.includes("ay'da")||n.includes("galaksi"))SFX.rocket();
+  else if(type===1)SFX.sup();
+  else if(type===2)SFX.lux();
+  else SFX.buy();
+}
+const Z=[
+  {n:"🇹🇷 Çanakkale • Biga",m:1,req:3200,tic:"🚐 Biga Grup Çanakkale Minibüs Bileti",em:"🚐",th:["#064e3b","#022c22","#065f46cc","#fbbf24","#34d399"],nw:"Biga meydanda bozuk paraları sayıp Çanakkale bileti biriktiriyorsun!",
+   u:[["🥐 Biga Peynir Tatlıcısı","+2 Tık",20,2,0],["☕ Kıraathane Çay Ocağı","+5/s",85,0,5],["🚜 Traktör & Pulluk Tamircisi","+22/s",360,4,22],["🥩 Biga Köfte Salonu","+95/s",1400,14,95]],
+   s:[["🧔 Kahveci Emmi","Seviye başı +%15 Gelir",120,0.15],["📣 Pazarcı Rıza Abi","Seviye başı +%22 Gelir",280,0.22],["🚜 Traktör Ustası","Seviye başı +%30 Gelir",600,0.30],["🎓 Biga İİBF Öğrencisi","Seviye başı +%40 Gelir",1200,0.40],["🏛️ Biga Belediye Başkanı","Seviye başı +%55 Gelir",2200,0.55]],
+   l:[["⌚ Orjin Rolesk Saat","+8% Pop",100,8],["🏍️ 100'lük CG Motor","+15% Pop",320,15],["📱 Kaydırmalı E250","+25% Pop",750,25],["🧥 Faça Deri Mont","+38% Pop",1500,38],["🏊 Biga Havuzlu Cafe Siteler","+55% Pop",2800,55]]},
+  {n:"🇹🇷 Çanakkale • Merkez",m:2.8,req:45000,tic:"🚌 Troya Otobüs İstanbul Bileti",em:"🚌",th:["#0c4a6e","#082f49","#075985cc","#38bdf8","#2dd4bf"],nw:"Kordon'da rüzgara karşı Troya Otobüs bileti için para kasıyorsun!",
+   u:[["🍢 Kordon Midye & Kokoreç","+15 Tık",350,15,0],["⛴️ Boğaz Feribot Büfesi","+85/s",1600,0,85],["🐴 Truva Atı Hediyelik","+380/s",6800,65,380],["🏨 Çanakkale Boğaz Otel","+1.6B/s",24000,240,1600]],
+   s:[["🎓 ÇOMÜ Öğrenci Grubu","Seviye başı +%18 Gelir",1400,0.18],["⚓ Kaptan Reis","Seviye başı +%25 Gelir",3400,0.25],["📸 Turist Rehberi","Seviye başı +%35 Gelir",7800,0.35],["📰 Yerel Gazeteci","Seviye başı +%48 Gelir",16000,0.48],["🏛️ Kordon İş İnsanı","Seviye başı +%65 Gelir",32000,0.65]],
+   l:[["📱 İkinci El Ayfon","+12% Pop",1200,12],["🎸 Kordon Akustik Gitar","+22% Pop",3800,22],["🚗 98 Model Şahin Doğan","+35% Pop",9500,35],["⛵ Küçük Yelkenli Tekne","+52% Pop",2100,52],["🏢 Kordon Manzaralı Daire","+75% Pop",40000,75]]},
+  {n:"🇹🇷 İstanbul • Esenyurt",m:7.5,req:550000,tic:"🚇 Metrobüs Akbil + Tam Dolum",em:"🚇",th:["#431407","#1c1917","#7c2d12cc","#fb923c","#facc15"],nw:"Esenyurt meydanda DİM Market ve dönercilerle hayatta kalma mücadelesi!",
+   u:[["🛒 DİM Market Kasiyerliği","+90 Tık",4500,90,0],["🌯 Tavuk Döner + Ayran","+650/s",21000,0,650],["🏢 1+0 Stüdyo Emlakçı","+3.1B/s",88000,450,3100],["🚛 Esenyurt Nakliyat Ambarı","+14B/s",320000,1900,14000]],
+   s:[["🏃 Metrobüs İticisi","Seviye başı +%20 Gelir",16000,0.20],["📱 TikTok Yayın Fenomeni","Seviye başı +%30 Gelir",40000,0.30],["🛵 Paket Servis Kuryesi","Seviye başı +%42 Gelir",95000,0.42],["🏢 Site Yöneticisi","Seviye başı +%58 Gelir",210000,0.58],["💼 Meydan Esnaf Lideri","Seviye başı +%78 Gelir",420000,0.78]],
+   l:[["👟 Abibas Eşofman Takımı","+15% Pop",14000,15],["🎧 Kablosuz Çakma Kulaklık","+28% Pop",42000,28],["🚘 Modifiyeli Tofaşk","+45% Pop",110000,45],["🏠 Rezidans 1+1 Daire","+68% Pop",250000,68],["💎 Altın Zincir Kolye","+95% Pop",480000,95]]},
+  {n:"🇹🇷 İstanbul • Bakırköy",m:22,req:6500000,tic:"🚗 Orta Sınıf Sıfır Otomobil",em:"🚗",th:["#1e3a8a","#0f172a","#1d4ed8cc","#60a5fa","#34d399"],nw:"Artık metrobüse binmiyorsun, hedef sıfır araba alıp Bebek'e taşınmak!",
+   u:[["☕ Starbaks Kahve Standı","+650 Tık",55000,650,0],["📦 Trenyol Kargo Acentesi","+5.2B/s",260000,0,5200],["🚘 Sahibindem Oto Galeri","+24B/s",1100000,3600,24000],["🏥 Özel Estetik Kliniği","+110B/s",4200000,15000,110000]],
+   s:[["💼 Plaza Beyaz Yakalısı","Seviye başı +%25 Gelir",180000,0.25],["📸 Magazin Muhabiri","Seviye başı +%38 Gelir",460000,0.38],["👔 AVM Mağaza Müdürü","Seviye başı +%52 Gelir",1100000,0.52],["⚖️ Şirket Avukatı","Seviye başı +%70 Gelir",2500000,0.70],["🏦 Özel Banka Portföy Müdürü","Seviye başı +%95 Gelir",5000000,0.95]],
+   l:[["⌚ Orjin Kissot Saat","+20% Pop",160000,20],["👔 İtalyan Kesim Takım","+36% Pop",480000,36],["🏎️ Volkvagne Gold 1.6 TDI","+58% Pop",1300000,58],["🏡 Ataköy Deniz Manzaralı Ev","+85% Pop",3000000,85],["🛥️ Ataköy Marina Teknesi","+120% Pop",5800000,120]]},
+  {n:"🇹🇷 İstanbul • Bebek",m:65,req:85000000,tic:"✈️ THK AnadoluKuş Londra Bileti",em:"✈️",th:["#3b0764","#090d16","#581c87cc","#f472b6","#fbbf24"],nw:"Bebek sahilde Götür kuryeleri bile lüks yatlara sipariş taşıyor!",
+   u:[["🛵 Götür Hızlı Teslimat","+5.5B Tık",650000,5500,0],["💎 Nişantaşı Mücevher Evi","+48B/s",3200000,0,48000],["🏦 Boğaz Yatırım Bankası","+220B/s",14000000,32000,220000],["🚁 Özel Helikopter Taksi","+980B/s",52000000,140000,980000]],
+   s:[["🎩 Sosyete Menajeri","Seviye başı +%30 Gelir",2200000,0.30],["📺 Medya İmparatoru","Seviye başı +%45 Gelir",5800000,0.45],["🎨 Sanat Galerisi Küratörü","Seviye başı +%65 Gelir",14000000,0.65],["🌐 Uluslararası Lobi Uzmanı","Seviye başı +%90 Gelir",32000000,0.90],["👑 Holding CEO'su","Seviye başı +%120 Gelir",68000000,1.20]],
+   l:[["🍾 VIP Kulüp Locası","+28% Pop",2000000,28],["🏎️ Lambergambır","+50% Pop",6000000,50],["🛥️ Boğaz'da Özel Mega Yat","+80% Pop",16000000,80],["🚁 Kişisel Şehir İçi Helikopter","+115% Pop",38000000,115],["🏰 Tarihi Boğaz Yalısı","+160% Pop",75000000,160]]},
+  {n:"🇬🇧 İngiltere • Londra Mayfair",m:180,req:1100000000,tic:"✈️ Kraliyet Atlantik New York Bileti",em:"✈️",th:["#31102f","#0f172a","#701a75cc","#e879f9","#38bdf8"],nw:"Mayfair kulüplerinde İngiliz lordlarıyla çay saati yapıyorsun!",
+   u:[["🚕 Siyah Taksi Filosu","+45B Tık",8500000,45000,0],["🏦 Fintech Ödeme Ağı","+420B/s",42000000,0,420000],["⚽ Swimpool Futbol Takımı","+1.9Mn/s",180000000,280000,1900000],["👑 Kraliyet Yatırım Fonu","+8.5Mn/s",680000000,1200000,8500000]],
+   s:[["🎩 Lord Danışman","Seviye başı +%38 Gelir",28000000,0.38],["📰 İngiliz Medya Patronu","Seviye başı +%58 Gelir",75000000,0.58],["💼 City of London Baronu","Seviye başı +%85 Gelir",180000000,0.85]],
+   l:[["🐺 Ahal Teke","+35% Pop",25000000,35],["🏰 İskoçya'da Tarihi Şato","+70% Pop",85000000,70],["✈️ Özel Transatlantik Jet","+120% Pop",350000000,120]]},
+  {n:"🇺🇸 ABD • New York Manhattan",m:480,req:14000000000,tic:"🚄 Şinkansen Tokyo Shibuya Bileti",em:"🚄",th:["#064e3b","#052e16","#047857cc","#a3e635","#fbbf24"],nw:"Wall Street devleri artık senin hamlelerini takip ediyor!",
+   u:[["🍔 Manhattan Gurme Zinciri","+350B Tık",110000000,350000,0],["📈 Walk Street Hedge Fonu","+3.2Mn/s",550000000,0,3200000],["🎬 H😇lywod Film Stüdyosu","+15Mn/s",2400000000,2200000,15000000],["🤖 Plastik Vadisi Yapay Zeka","+68Mn/s",8800000000,9500000,68000000]],
+   s:[["📊 Walk Street Kurdu","Seviye başı +%48 Gelir",380000000,0.48],["🎥 Foscar Ödüllü Yapımcı","Seviye başı +%72 Gelir",980000000,0.72],["🚀 Teknoloji Vizyoneri","Seviye başı +%105 Gelir",2400000000,1.05]],
+   l:[["🗽 Times Square Dev Reklam","+45% Pop",350000000,45],["🏙️ Central Park Çatı Katı","+90% Pop",1100000000,90],["🏝️ Karayipler'de Ada","+160% Pop",4500000000,160]]},
+  {n:"🇯🇵 Japonya • Tokyo Shibuya",m:1300,req:180000000000,tic:"🛥️ Akdeniz Süper Yat Monako Bileti",em:"🛥️",th:["#831843","#090d16","#9d174dcc","#f43f5e","#38bdf8"],nw:"Shibuya kavşağındaki tüm dev ekranlarda senin şirketin dönüyor!",
+   u:[["🍜 Akihabara Robot Kafe","+3Mn Tık",1500000000,3000000,0],["🚄 Maglev Hızlı Tren Ağı","+28Mn/s",7500000000,0,28000000],["🛰️ Yörünge Uzay İstasyonu","+130Mn/s",32000000000,18000000,130000000]],
+   s:[["🦾 Siber Başmühendis","Seviye başı +%65 Gelir",5000000000,0.65],["🎌 Zaibatsu Holding Lideri","Seviye başı +%95 Gelir",14000000000,0.95],["🧠 Yapay Süper Zeka","Seviye başı +%140 Gelir",35000000000,1.40]],
+   l:[["🤖 Kişisel Android Koruma","+60% Pop",4500000000,60],["🏯 Fuji Dağı Eteğinde Saray","+125% Pop",16000000000,125],["🌕 Ay'da Elmas Üssü","+220% Pop",60000000000,220]]},
+  {n:"🇲🇨 Monako • Monte Carlo",m:3500,req:2500000000000,tic:"🚀 Özel Uzay Mekiği Dubai Bileti",em:"🚀",th:["#7f1d1d","#090d16","#991b1bcc","#fbbf24","#f87171"],nw:"Monte Carlo limanında dünyanın en zenginleriyle Formula yarışı izliyorsun!",
+   u:[["🏎️ Marlobro Yarış Takımı","+30Mn Tık",20000000000,30000000,0],["🎰 Monte Carlo VIP Kulüp","+280Mn/s",95000000000,0,280000000],["🏦 Off-Shore Özel Banka","+1.3Mr/s",420000000000,180000000,1300000000]],
+   s:[["🏎️ Şampiyon Pilot Menajeri","Seviye başı +%90 Gelir",65000000000,0.90],["👑 Prenslik Danışmanı","Seviye başı +%150 Gelir",180000000000,1.50]],
+   l:[["🛥️ 150 Metrelik Mega Yat","+90% Pop",60000000000,90],["🏰 Fransız Rivierası Şatosu","+250% Pop",250000000000,250]]},
+  {n:"🇦🇪 BAE • Dubai Burj Khalifa",m:10000,req:0,tic:"👑 Dünyanın Zirvesindesin!",em:"👑",th:["#78350f","#0c0a09","#92400ecc","#fbbf24","#fef08a"],nw:"Dünyanın zirvesindesin, Burj Khalifa'nın en üst katından dünyayı yönetiyorsun!",
+   u:[["🛢️ Küresel Petrol İmparatorluğu","+350Mn Tık",300000000000,350000000,0],["🏗️ Yapay Kıta İnşaatı","+3.5Mr/s",1500000000000,0,3500000000]],
+   s:[["👑 Kraliyet Küresel Fonu","Seviye başı +%250 Gelir",1000000000000,2.50]],
+   l:[["🌌 Galaksi Tapusu","+1000% Pop",2000000000000,1000]]}
+];
+const TEAMS=[
+  {n:"Aslansaray",p1:"Aslan",c1:"#fde047",p2:"saray",c2:"#f87171"},
+  {n:"Kanaryabahçe",p1:"Kanarya",c1:"#fde047",p2:"bahçe",c2:"#60a5fa"},
+  {n:"Kartaltaş",p1:"Kartal",c1:"#cbd5e1",p2:"taş",c2:"#ffffff"},
+  {n:"Hamsispor",p1:"Hamsi",c1:"#fda4af",p2:"spor",c2:"#38bdf8"},
+  {n:"Bigaspor",p1:"Biga",c1:"#60a5fa",p2:"spor",c2:"#ffffff"},
+  {n:"Başakkent",p1:"Başak",c1:"#fb923c",p2:"kent",c2:"#60a5fa"},
+  {n:"Gözgöztepe",p1:"Gözgöz",c1:"#fde047",p2:"tepe",c2:"#f87171"},
+  {n:"Karadenizgücü",p1:"Karadeniz",c1:"#4ade80",p2:"gücü",c2:"#ffffff"},
+  {n:"Eyüpsultan",p1:"Eyüp",c1:"#e879f9",p2:"sultan",c2:"#fde047"},
+  {n:"Mevlanaspor",p1:"Mevlana",c1:"#4ade80",p2:"spor",c2:"#ffffff"},
+  {n:"Erciyesspor",p1:"Erciyes",c1:"#f87171",p2:"spor",c2:"#fde047"},
+  {n:"Baklavaspor",p1:"Baklava",c1:"#f87171",p2:"spor",c2:"#fef08a"},
+  {n:"Akdenizspor",p1:"Akdeniz",c1:"#f87171",p2:"spor",c2:"#ffffff"},
+  {n:"Yiğidospor",p1:"Yiğido",c1:"#f87171",p2:"spor",c2:"#ffffff"},
+  {n:"Çayspor",p1:"Çay",c1:"#4ade80",p2:"spor",c2:"#60a5fa"}
+];
+const tHtml=t=>`<span style="color:${t.c1};font-weight:900;text-shadow:0 1px 3px #000">${t.p1}</span><span style="color:${t.c2};font-weight:900;text-shadow:0 1px 3px #000">${t.p2}</span>`;
+let matches=[],bets={},liveMatch=null,matchTimer=60,stockPrice=100,stockOwned=0,adRunning=false;
+let S={zi:0,um:0,m:0,uc:[0,0,0,0],sl:[0,0,0,0,0],lb:[0,0,0,0,0],tab:0,fv:0,fa:0,ad:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem("biga_v16")||"{}"))}catch(e){}
+function genMatches(){const pool=[...TEAMS].sort(()=>Math.random()-0.5);matches=[0,1,2].map(i=>({id:i,home:pool[i*2],away:pool[i*2+1]}));bets={};matchTimer=60;if(S.tab===3)bShop()}
+genMatches();
+setInterval(()=>{if(!liveMatch){matchTimer--;if(matchTimer<=0)genMatches();const mt=document.getElementById("mTimer");if(mt)mt.textContent=matchTimer+"sn"}},1000);
+setInterval(()=>{stockPrice=Math.max(20,Math.round(stockPrice*(0.85+Math.random()*0.32)));const sp=document.getElementById("stkP");if(sp)sp.textContent=stockPrice+" 🪙"},4000);
+const fmt=n=>n>=1e12?(n/1e12).toFixed(2)+"Tr":n>=1e9?(n/1e9).toFixed(2)+"Mr":n>=1e6?(n/1e6).toFixed(2)+"Mn":n>=1e3?(n/1e3).toFixed(1)+"B":Math.floor(n).toLocaleString("tr-TR");
+const ADS=[{em:"🚐",h:"Biga Grup VIP Seyahat",d:"Çanakkale ve İstanbul seferlerinde %100 konfor ve ikramlı yolculuk!"},{em:"🌯",h:"Esenyurt Kral Tavuk Döner",d:"Bol soslu zurna dürüm + köpüklü ayran sadece 1 tık uzağında!"},{em:"📈",h:"BIST-100 Yatırım Akademisi",d:"Paranı doğru hisseye yatır, milyarderler kulübüne adını yazdır!"}];
+function openAd(type){if(adRunning)return;adRunning=true;SFX.ad();const sp=ADS[Math.floor(Math.random()*ADS.length)];document.getElementById("adEmoji").textContent=sp.em;document.getElementById("adHead").textContent=sp.h;document.getElementById("adDesc").textContent=sp.d;document.getElementById("adProg").style.width="0%";document.getElementById("adSec").textContent="Ödül için 5 saniye kaldı...";document.getElementById("mAd").style.display="flex";let left=5;const iv=setInterval(()=>{left--;document.getElementById("adProg").style.width=((5-left)*20)+"%";document.getElementById("adSec").textContent=left>0?`Ödül için ${left} saniye kaldı...`:"Ödül Tanımlandı! ✅";if(left<=0){clearInterval(iv);setTimeout(()=>{document.getElementById("mAd").style.display="none";adRunning=false;SFX.goal();if(type==="2x")S.ad=Date.now()+60000;else{const{cps,cp}=st();S.m+=Math.max(100,Math.round(cps*30+cp*35))}upd()},400)}},1000)}
+function st(){const z=Z[S.zi];let bc=1,bp=0,pop=0,sb=0;z.u.forEach((x,i)=>{bc+=(S.uc[i]||0)*x[3];bp+=(S.uc[i]||0)*x[4]});z.s.forEach((x,i)=>{sb+=(S.sl[i]||0)*x[3]});z.l.forEach((x,i)=>{if(S.lb[i])pop+=x[3]});const now=Date.now(),tm=z.m*(1+pop/100)*(1+sb)*(S.fa>now?2:1)*(S.ad>now?2:1);return{cp:bc*tm,cps:bp*tm,pop,tm,z}}
+function selBet(mid,pick){if(liveMatch)return;if(bets[mid]===pick)delete bets[mid];else bets[mid]=pick;SFX.coin();bShop()}
+function startMatches(){const keys=Object.keys(bets);if(!keys.length||liveMatch)return;const stake=Math.floor(S.m*0.25);if(stake<10){alert("Bahis için cüzdanında en az 40 🪙 olmalı!");return}S.m-=stake;SFX.whistle();let sec=0,scores={};keys.forEach(k=>scores[k]=[0,0]);liveMatch={sec:0,scores,stake};bShop();const iv=setInterval(()=>{sec++;liveMatch.sec=sec;keys.forEach(k=>{if(Math.random()<0.11){const pick=bets[k],r=Math.random();if(pick==="1")r<0.60?scores[k][0]++:scores[k][1]++;else if(pick==="2")r<0.54?scores[k][1]++:scores[k][0]++;else r<0.55?scores[k][0]++:scores[k][1]++;SFX.goal()}});bShop();if(sec>=30){clearInterval(iv);SFX.whistle();let wonCount=0;keys.forEach(k=>{const[hs,as]=scores[k],res=hs>as?"1":hs===as?"X":"2";if(bets[k]===res)wonCount++});if(wonCount===keys.length){const mult=keys.length===3?1.85:keys.length===2?1.45:1.25;const winAmt=Math.round(stake*mult);S.m+=winAmt;SFX.goal();alert(`MÜKEMMEL! ${wonCount}/${keys.length} maç tuttu (${mult}x)! Kazanç: +${fmt(winAmt)} 🪙`)}else if(keys.length===3&&wonCount===2){const winAmt=Math.round(stake*1.3);S.m+=winAmt;SFX.goal();alert(`TEBRİKLER! 3 maçtan 2'si tuttu (1.30x)! Kazanç: +${fmt(winAmt)} 🪙`)}else{SFX.lose();alert(`KAYBETTİN! (${wonCount}/${keys.length} tuttu). ${fmt(stake)} 🪙 gitti!`)}liveMatch=null;genMatches();upd()}},1000)}
+function bShop(){const z=Z[S.zi],box=document.getElementById("shop");if(S.tab===0)box.innerHTML=z.u.map((x,i)=>`<div class="card"><div><h4>${x[0]} <span id="uc_${i}" style="color:#fbbf24">(0)</span></h4><p style="font-size:11px;color:#cbd5e1">${x[1]}</p></div><button class="buy" id="ub_${i}" onclick="bU(${i})"></button></div>`).join("");else if(S.tab===1)box.innerHTML=z.s.map((x,i)=>`<div class="card"><div><h4>${x[0]} <span class="lvl-dots" id="sd_${i}"></span></h4><p style="font-size:11px;color:#cbd5e1">${x[1]} <strong id="sl_${i}" style="color:#60a5fa">(Lv 0/4)</strong></p></div><button class="buy" style="background:#3b82f6;color:#fff" id="sb_${i}" onclick="bS(${i})"></button></div>`).join("");else if(S.tab===2)box.innerHTML=z.l.map((x,i)=>`<div class="card"><div><h4>${x[0]}</h4><p style="font-size:11px;color:#cbd5e1">${x[1]}</p></div><button class="buy" style="background:#ec4899;color:#fff" id="lb_${i}" onclick="bL(${i})"></button></div>`).join("");else{const keys=Object.keys(bets);box.innerHTML=`<div class="card" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>⚽ Süper Lig İddaa (3 Maç • 1.85x)</strong><span style="font-size:11px;color:#fbbf24">${liveMatch?"⏱️ "+Math.min(90,liveMatch.sec*3)+"'":"Yenilenme: <span id='mTimer'>"+matchTimer+"sn</span> | "+keys.length+"/3"}</span></div>${matches.map(m=>`<div style="background:rgba(0,0,0,0.45);padding:7px;border-radius:12px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>🏠 ${tHtml(m.home)}</span><strong>${liveMatch&&liveMatch.scores[m.id]?liveMatch.scores[m.id][0]+" - "+liveMatch.scores[m.id][1]:"VS"}</strong><span>${tHtml(m.away)} ✈️</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px"><button class="bet-opt ${bets[m.id]==='1'?'sel':''}" onclick="selBet(${m.id},'1')">1 (${m.home.n})</button><button class="bet-opt ${bets[m.id]==='X'?'sel':''}" onclick="selBet(${m.id},'X')">X (Berabere)</button><button class="bet-opt ${bets[m.id]==='2'?'sel':''}" onclick="selBet(${m.id},'2')">2 (${m.away.n})</button></div></div>`).join("")}<button class="go" style="width:100%;padding:9px" onclick="startMatches()" ${!keys.length||liveMatch?"disabled":""}>${liveMatch?"Maçlar Canlı Oynanıyor...":"🎲 Maçları Başlat (Bahis: "+fmt(Math.floor(S.m*0.25))+" 🪙)"}</button></div><div class="card"><div><h4>📈 Borsa BIST-100 Hissesi</h4><p style="font-size:11px;color:#cbd5e1">Fiyat: <strong id="stkP" style="color:#fbbf24">${stockPrice} 🪙</strong> | Elde: ${stockOwned}</p></div><div style="display:flex;gap:4px"><button class="buy" style="min-width:52px" onclick="if(S.m>=stockPrice){S.m-=stockPrice;stockOwned++;SFX.stock_buy();bShop()}">Al</button><button class="buy" style="min-width:52px;background:#ef4444;color:#fff" onclick="if(stockOwned>0){S.m+=stockPrice;stockOwned--;SFX.stock_sell();bShop()}">Sat</button></div></div>`}upd()}
+function sTab(t){S.tab=t;SFX.tab();[0,1,2,3].forEach(i=>document.getElementById("t"+i).classList.toggle("act",i===t));bShop()}
+function bU(i){const z=Z[S.zi],co=Math.round(z.u[i][2]*Math.pow(1.32,S.uc[i]||0));if(S.m>=co){S.m-=co;S.uc[i]=(S.uc[i]||0)+1;playItemSfx(z.u[i][0],0);upd()}}
+function bS(i){const z=Z[S.zi],lv=S.sl[i]||0;if(lv>=4)return;const co=Math.round(z.s[i][2]*Math.pow(1.75,lv));if(S.m>=co){S.m-=co;S.sl[i]=lv+1;playItemSfx(z.s[i][0],1);upd()}}
+function bL(i){const z=Z[S.zi];if(!S.lb[i]&&S.m>=z.l[i][2]){S.m-=z.l[i][2];S.lb[i]=1;playItemSfx(z.l[i][0],2);upd()}}
+document.getElementById("cBtn").onpointerdown=e=>{const{cp}=st();S.m+=cp;SFX.coin();if(S.fa<=Date.now()){S.fv=Math.min(100,S.fv+6);if(S.fv>=100){S.fa=Date.now()+15000;S.fv=0;SFX.fever()}}const d=document.createElement("div");d.className="fl";d.style.left=e.clientX+"px";d.style.top=e.clientY+"px";d.textContent="+"+fmt(cp)+"🪙";document.body.appendChild(d);setTimeout(()=>d.remove(),700);upd()};
+function goNext(){const z=Z[S.zi];if(S.zi>=Z.length-1||S.m<z.req)return;const nxt=Z[S.zi+1];SFX.ticket();setTimeout(()=>SFX.vehicle(z.em),250);document.getElementById("trR").textContent=z.n+" ➔ "+nxt.n;document.getElementById("trT").textContent=z.tic+" Alındı!";document.getElementById("trE").textContent=z.em;document.getElementById("trB").textContent="Yeni Bölge Gücü: "+nxt.m+"x!";document.getElementById("mTr").style.display="flex";setTimeout(()=>{S.zi++;if(S.zi>S.um)S.um=S.zi;S.m=0;S.uc=[0,0,0,0];S.sl=[0,0,0,0,0];S.lb=[0,0,0,0,0];document.getElementById("mTr").style.display="none";bShop()},2200)}
+function toggleAdm(){const b=document.getElementById("admBar");b.style.display=b.style.display==="none"?"flex":"none"}
+function admZone(dir){S.zi=Math.max(0,Math.min(Z.length-1,S.zi+dir));if(S.zi>S.um)S.um=S.zi;S.uc=[0,0,0,0];S.sl=[0,0,0,0,0];S.lb=[0,0,0,0,0];bShop()}function openM(){SFX.map();document.getElementById("mList").innerHTML=Z.map((x,i)=>`<div class="mcard" style="border:2px solid ${i===S.zi?"#fbbf24":i<=S.um?"#10b981":"#334155"}"><div><strong>${x.n}</strong><br><span style="font-size:11px;color:#94a3b8">Güç: ${x.m}x ${i>0?"• Bilet: "+fmt(Z[i-1].req)+" 🪙":""}</span></div><span>${i===S.zi?"📍 Buradasın":i<=S.um?"✅ Açıldı":"🔒 Kilitli"}</span></div>`).join("");document.getElementById("mMap").style.display="flex"}
+function upd(){const{cp,cps,pop,tm,z}=st(),now=Date.now(),r=document.documentElement.style;r.setProperty("--bg1",z.th[0]);r.setProperty("--bg2",z.th[1]);r.setProperty("--card",z.th[2]);r.setProperty("--acc",z.th[3]);r.setProperty("--acc2",z.th[4]);document.getElementById("locP").textContent=z.n+" ("+z.m+"x)";document.getElementById("vM").textContent=fmt(S.m)+" 🪙";document.getElementById("vP").textContent=fmt(cps)+"/s";document.getElementById("vG").textContent="%"+pop+" ("+tm.toFixed(1)+"x)";document.getElementById("news").textContent="📰 "+z.nw;document.getElementById("cLbl").textContent="Tık: +"+fmt(cp)+" 🪙";document.getElementById("fFill").style.width=(S.fa>now?((S.fa-now)/15000*100):S.fv)+"%";const bAd=document.getElementById("btnAd2x");if(bAd)bAd.textContent=S.ad>now?`⚡ 2x Aktif (${Math.ceil((S.ad-now)/1000)}sn)`:"📺 Reklam: 60sn 2x Hız";if(S.zi<Z.length-1){const nxt=Z[S.zi+1];document.getElementById("dName").textContent=nxt.n;document.getElementById("dTic").textContent=z.tic;const b=document.getElementById("dBtn");b.textContent=fmt(z.req)+" 🪙 Al";b.disabled=S.m<z.req}else{document.getElementById("dName").textContent="Zirvedesin!";document.getElementById("dTic").textContent="👑 İmparator";document.getElementById("dBtn").disabled=true;document.getElementById("dBtn").textContent="Tamamlandı"}if(S.tab===0)z.u.forEach((x,i)=>{const co=Math.round(x[2]*Math.pow(1.32,S.uc[i]||0));const uEl=document.getElementById("uc_"+i),b=document.getElementById("ub_"+i);if(uEl)uEl.textContent="("+(S.uc[i]||0)+")";if(b){b.textContent=fmt(co)+" 🪙";b.disabled=S.m<co}});else if(S.tab===1)z.s.forEach((x,i)=>{const lv=S.sl[i]||0,co=Math.round(x[2]*Math.pow(1.75,lv));const b=document.getElementById("sb_"+i),lEl=document.getElementById("sl_"+i),dEl=document.getElementById("sd_"+i);if(lEl)lEl.textContent=`(Lv ${lv}/4)`;if(dEl)dEl.innerHTML=[1,2,3,4].map(n=>`<span class="dot ${lv>=n?'on':''}"></span>`).join("");if(b){b.textContent=lv>=4?"MAX ✅":fmt(co)+" 🪙";b.disabled=lv>=4||S.m<co}});else if(S.tab===2)z.l.forEach((x,i)=>{const b=document.getElementById("lb_"+i);if(b){b.textContent=S.lb[i]?"Alındı ✅":fmt(x[2])+" 🪙";b.disabled=!!S.lb[i]||S.m<x[2]}})}
+setInterval(()=>{const{cps}=st();if(cps>0)S.m+=cps/10;if(S.fv>0&&S.fa<=Date.now())S.fv=Math.max(0,S.fv-1.5);upd()},100);
+setInterval(()=>localStorage.setItem("biga_v16",JSON.stringify(S)),3000);
+bShop();
+</script></body></html>
