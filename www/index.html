@@ -257,4 +257,112 @@ window.showLuxPop = function(item){
 };
 ["auMail","auPass"].forEach(id=>{const el=document.getElementById(id);if(el)el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();loginMail(false)}}});
 </script>
+<script>
+const LUX_THEMES = {
+  "Orjin Rolesk Saat": {rk:"✨ ZAMANIN İLK ADIMI ✨",orbs:[["⌚","⏱️"]],col:"#34d399",lvl:1},
+  "100'lük CG Motor": {rk:"🏍️ MAHALLE RÜZGARI 🏍️",orbs:[["🏍️","💨"]],col:"#34d399",lvl:1},
+  "Kaydırmalı E250": {rk:"📱 KLASİK PRESTİJ 📱",orbs:[["📱","🎶"]],col:"#38bdf8",lvl:1},
+  "Faça Deri Mont": {rk:"🧥 SOKAK STİLİ 🧥",orbs:[["🧥","✨"]],col:"#38bdf8",lvl:2},
+  "Biga Havuzlu Cafe Siteler": {rk:"🏊 BİGA ZİRVESİ 🏊",orbs:[["🏊","🍹"],["🪙","✨"]],col:"#fbbf24",lvl:2},
+
+  "İkinci El Ayfon": {rk:"📱 KORDON TEKNOLOJİSİ 📱",orbs:[["📱","⚡"]],col:"#38bdf8",lvl:1},
+  "Kordon Akustik Gitar": {rk:"🎸 BOĞAZ MELODİSİ 🎸",orbs:[["🎸","🎵"]],col:"#38bdf8",lvl:2},
+  "98 Model Şahin Doğan": {rk:"🚗 EFSANE KASA 🚗",orbs:[["🚗","🏁"],["🔥","💨"]],col:"#fbbf24",lvl:2},
+  "Küçük Yelkenli Tekne": {rk:"⛵ ÇANAKKALE RÜZGARI ⛵",orbs:[["⛵","🌊"],["🧭","✨"]],col:"#38bdf8",lvl:2},
+  "Kordon Manzaralı Daire": {rk:"🏢 BOĞAZ MANZARASI 🏢",orbs:[["🏢","🗝️"],["💎","🪙"]],col:"#fbbf24",lvl:3},
+
+  "Abibas Eşofman Takımı": {rk:"👟 MEYDAN KOMBİNİ 👟",orbs:[["👟","⚡"]],col:"#34d399",lvl:1},
+  "Kablosuz Çakma Kulaklık": {rk:"🎧 BAS MODU 🎧",orbs:[["🎧","🎵"]],col:"#38bdf8",lvl:2},
+  "Modifiyeli Tofaşk": {rk:"🚘 EGZOZ SENFONİSİ 🚘",orbs:[["🚘","🔥"],["🏁","💨"]],col:"#fbbf24",lvl:2},
+  "Rezidans 1+1 Daire": {rk:"🏠 REZİDANS HAYATI 🏠",orbs:[["🏠","🗝️"],["🪙","✨"]],col:"#fbbf24",lvl:3},
+  "Altın Zincir Kolye": {rk:"💎 AĞIR İŞÇİLİK 💎",orbs:[["💎","👑"],["🪙","✨"]],col:"#fbbf24",lvl:3},
+
+  "Orjin Kissot Saat": {rk:"⌚ İSVİÇRE HASSASİYETİ ⌚",orbs:[["⌚","⏱️"],["✨","🪙"]],col:"#38bdf8",lvl:2},
+  "İtalyan Kesim Takım": {rk:"👔 PLAZA ŞIKLIĞI 👔",orbs:[["👔","💼"],["✨","🪙"]],col:"#38bdf8",lvl:2},
+  "Volkvagne Gold 1.6 TDI": {rk:"🏎️ ALMAN MÜHENDİSLİĞİ 🏎️",orbs:[["🏎️","🏁"],["⚡","💨"]],col:"#fbbf24",lvl:3},
+  "Ataköy Deniz Manzaralı Ev": {rk:"🏡 MARİNA YAŞAMI 🏡",orbs:[["🏡","🌊"],["💎","🗝️"]],col:"#fbbf24",lvl:3},
+  "Ataköy Marina Teknesi": {rk:"🛥️ ÖZEL KAPTAN 🛥️",orbs:[["🛥️","🧭"],["🌊","👑"]],col:"#f472b6",lvl:3},
+
+  "VIP Kulüp Locası": {rk:"🍾 GECE YILDIZI 🍾",orbs:[["🍾","🥂"],["✨","💎"]],col:"#f472b6",lvl:3},
+  "Lambergambır": {rk:"🏎️ SÜPER SPOR CANAVAR 🏎️",orbs:[["🏎️","🔥"],["🏁","⚡"]],col:"#fbbf24",lvl:3},
+  "Boğaz'da Özel Mega Yat": {rk:"🛥️ BOĞAZ HAKİMİ 🛥️",orbs:[["🛥️","🌊"],["👑","💎"]],col:"#f472b6",lvl:4},
+  "Kişisel Şehir İçi Helikopter": {rk:"🚁 GÖKYÜZÜ TRAFİĞİ 🚁",orbs:[["🚁","☁️"],["⚡","👑"]],col:"#f472b6",lvl:4},
+  "Tarihi Boğaz Yalısı": {rk:"🏰 BOĞAZ İMPARATORU 🏰",orbs:[["🏰","👑"],["💎","🪙"]],col:"#fde047",lvl:4},
+
+  "Klasik İngiliz Trençkot": {rk:"🧥 LONDRA ASALETİ 🧥",orbs:[["🧥","☔"],["✨","🪙"]],col:"#38bdf8",lvl:2},
+  "Tuğla Banliyö Evi": {rk:"🏡 İNGİLİZ MÜLKÜ 🏡",orbs:[["🏡","🗝️"],["🪙","✨"]],col:"#fbbf24",lvl:3},
+  "Ahal Teke": {rk:"🐺 EFSANEVİ SAFKAN 🐺",orbs:[["🐺","🏆"],["🔥","👑"]],col:"#fbbf24",lvl:3},
+  "Stadyum VIP Locası": {rk:"🏟️ ŞAMPİYONLAR LOCASI 🏟️",orbs:[["🏟️","⚽"],["🏆","👑"]],col:"#f472b6",lvl:4},
+  "İskoçya'da Tarihi Şato": {rk:"🏰 KRALİYET MİRASI 🏰",orbs:[["🏰","⚔️"],["👑","💎"]],col:"#f472b6",lvl:4},
+  "Özel Transatlantik Jet": {rk:"✈️ KITALARARASI GÜÇ ✈️",orbs:[["✈️","🌍"],["☁️","👑"]],col:"#fde047",lvl:4},
+
+  "67 Model Klasik Mustang": {rk:"🚘 AMERİKAN EFSANESİ 🚘",orbs:[["🚘","🔥"],["🏁","⭐"]],col:"#fbbf24",lvl:3},
+  "Özel Ar-Ge Kampüsü": {rk:"🏭 TEKNOLOJİ ÜSSÜ 🏭",orbs:[["🏭","⚙️"],["⚡","💎"]],col:"#f472b6",lvl:4},
+  "Michigan Gölü Yat Kulübü": {rk:"⛵ GÖL AMİRALİ ⛵",orbs:[["⛵","🌊"],["🧭","👑"]],col:"#f472b6",lvl:4},
+  "Willis Kulesi Özel Katı": {rk:"🏢 GÖKDELEN ZİRVESİ 🏢",orbs:[["🏢","🌆"],["💎","👑"]],col:"#fde047",lvl:4},
+  "Central Park Çatı Katı": {rk:"🏙️ MANHATTAN KRALI 🏙️",orbs:[["🏙️","🗽"],["💎","👑"]],col:"#fde047",lvl:4},
+  "Karayipler'de Ada": {rk:"🏝️ ÖZEL CENNET ADASI 🏝️",orbs:[["🏝️","☀️"],["🛥️","👑"]],col:"#fde047",lvl:5},
+
+  "Özel Kaplıca Tesisi": {rk:"♨️ HOKKAİDO HUZURU ♨️",orbs:[["♨️","🌸"],["💎","✨"]],col:"#38bdf8",lvl:3},
+  "Osaka Kalesi Yanı Malikane": {rk:"🏯 SAMURAY SARAYI 🏯",orbs:[["🏯","⛩️"],["👑","💎"]],col:"#f472b6",lvl:4},
+  "Ay'da Elmas Üssü": {rk:"🌕 AY KOLONİSİ 🌕",orbs:[["🌕","🚀"],["💎","🛸"]],col:"#fde047",lvl:5},
+
+  "Fransız Rivierası Şatosu": {rk:"🏰 AKDENİZ İMPARATORU 🏰",orbs:[["🏰","🛥️"],["👑","💎"]],col:"#fde047",lvl:5},
+  "Galaksi Tapusu": {rk:"🌌 KOZMİK GALAKSİ EFSANESİ 🌌",orbs:[["🪐","🌕"],["🌍","☄️"],["🌟","🛸"]],col:"#fde047",lvl:5}
+};
+
+window.showLuxPop = function(item){
+  const parts=item[0].split(" "),icon=parts[0],title=parts.slice(1).join(" ");
+  const cfg = LUX_THEMES[title] || {rk:"✨ PRESTİJ EŞYASI ✨",orbs:[[icon,"✨"]],col:"#fbbf24",lvl:2};
+  const tier = cfg.lvl;
+  const sizes=["","74px","84px","96px","110px","126px"];
+  const box=document.getElementById("luxBox"),ic=document.getElementById("luxIcon"),r1=document.getElementById("ray1"),r2=document.getElementById("ray2"),gl=document.getElementById("galLayer");
+
+  if(box){
+    box.className="lux-card lux-t"+tier;
+    box.style.borderColor=cfg.col;
+  }
+  const rk=document.getElementById("luxRank");
+  if(rk){ rk.textContent=cfg.rk; rk.style.color=cfg.col; }
+  ic.textContent=icon; ic.style.fontSize=sizes[tier]; ic.style.animation=tier>=2?"pulseGlow 1.05s infinite":"none";
+  document.getElementById("luxName").textContent=title;
+  document.getElementById("luxBonus").textContent=item[1];
+  if(r1){r1.style.width=(270+tier*60)+"px";r1.style.height=(270+tier*60)+"px";}
+  if(r2) r2.style.display=tier>=3?"block":"none";
+
+  if(gl){
+    const starCount = 8 + tier * 8;
+    let h="";
+    for(let i=0;i<starCount;i++){
+      h+=`<div class="gal-st" style="left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${10+tier*1.5+Math.random()*8}px;color:${cfg.col};animation-delay:${(Math.random()*1.5).toFixed(2)}s">✦</div>`;
+    }
+    cfg.orbs.forEach((pair,idx)=>{
+      const sz = 310 + idx * 135;
+      const half = sz / 2;
+      const dur = Math.max(5.5, 11 - tier * 1.1 + idx * 2.5);
+      const rev = idx % 2 === 1;
+      h+=`<div class="gal-ring" style="width:${sz}px;height:${sz}px;border-color:${cfg.col};animation:${rev?'orbSpin2':'orbSpin1'} ${dur}s linear infinite">`;
+      h+=`<div class="gal-pl" style="left:-15px;top:${half-15}px;font-size:${22+tier*2.5}px">${pair[0]}</div>`;
+      h+=`<div class="gal-pl" style="left:${sz-15}px;top:${half-15}px;font-size:${22+tier*2.5}px">${pair[1]}</div>`;
+      h+=`</div>`;
+    });
+    gl.innerHTML=h; gl.style.display="block";
+  }
+
+  document.getElementById("mLux").style.display="flex";
+  SFX.cheer();
+  if(tier>=3) setTimeout(()=>SFX.lux(),200);
+  if(tier>=5) setTimeout(()=>SFX.rocket(),380);
+  const count = 18 + tier * 15;
+  const syms = [icon, cfg.orbs[0][0], cfg.orbs[0][1], "🪙", "✨"];
+  for(let i=0;i<count;i++){
+    const el=document.createElement("div");el.className="burst-c";el.textContent=syms[i%syms.length];
+    el.style.fontSize=(17+tier*2)+"px";
+    const ang=(Math.PI*2*i)/count,dist=100+tier*24+Math.random()*135;
+    el.style.setProperty("--tx",Math.round(Math.cos(ang)*dist)+"px");
+    el.style.setProperty("--ty",Math.round(Math.sin(ang)*dist)+"px");
+    document.body.appendChild(el);setTimeout(()=>el.remove(),1300);
+  }
+};
+</script>
 </body></html>
