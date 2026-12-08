@@ -770,6 +770,12 @@ window.playItemSfx = function(name, type){
 })();
 </script>
 <!-- BIGA_TYCOON_ALL_HELPERS_SFX_AND_ADMOB_END -->
+<script id="btPageHidePatch">
+window.addEventListener("pagehide", function () {
+  try { if (typeof saveGame === "function") saveGame(); } catch (_) {}
+});
+</script>
+
 </body></html>
 <script id="btHelperClickAndAdmob">
 (function(){
