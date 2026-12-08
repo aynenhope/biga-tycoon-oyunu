@@ -51,18 +51,17 @@ body.phone-mode .main-grid{grid-template-columns:1fr}
 .lux-card{position:relative;z-index:2;background:linear-gradient(160deg,#1e293b,#0f172a);border:3px solid #fbbf24;border-radius:30px;padding:28px 24px;max-width:350px;width:90%;box-shadow:0 0 50px rgba(251,191,36,0.55);animation:popZoom .45s cubic-bezier(.18,.89,.32,1.28) forwards}
 .burst-c{position:fixed;left:50%;top:45%;font-size:22px;pointer-events:none;z-index:160;animation:coinBurst 1.1s ease-out forwards}
 </style></head><body>
-<div class="modal" id="mStart" style="display:flex;background:radial-gradient(circle at top,#065f46,#090d16 70%);z-index:120">
-  <div class="ad-box">
-    <div style="width:68px;height:68px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle,#fef08a,#d97706);display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 0 30px rgba(251,191,36,0.45)">👑</div>
-    <h1 class="hero-title">Sıfırdan Zirveye:<br>Biga Tycoon</h1>
-    <p style="font-size:12px;color:#cbd5e1;margin-bottom:16px;line-height:1.5">Biga meydanından dünya metropollerine uzanan ticaret imparatorluğu!</p>
-    <div id="userBadge" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);padding:6px 12px;border-radius:99px;font-size:11px;color:#34d399;margin-bottom:14px;font-weight:600">Durum: Misafir (Çıkışta Sıfırlanır)</div>
-    <button class="go" style="width:100%;padding:13px;font-size:13px;margin-bottom:10px;border-radius:16px" onclick="startGuest()">🎮 Misafir Girişi</button>
-    <button class="buy" style="width:100%;padding:13px;font-size:13px;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;margin-bottom:10px;border-radius:16px;box-shadow:0 4px 15px rgba(59,130,246,0.35)" onclick="document.getElementById('mAuth').style.display='flex'">👤 Üye Girişi / Kayıt Ol</button>
-    <button class="btn-s" style="width:100%;padding:12px;font-size:12px;border-radius:16px" onclick="document.getElementById('mSet').style.display='flex'">⚙️ Ayarlar</button>
+<div class="modal" id="mStart" style="display:flex;background:radial-gradient(circle at top,#065f46,#021a14 75%);z-index:120">
+  <div class="bubble-card">
+    <div style="width:74px;height:74px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fef9c3,#f59e0b 65%,#b45309);border:3px solid #fef08a;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 12px 30px rgba(251,191,36,0.5),inset 0 6px 12px rgba(255,255,255,0.6)">👑</div>
+    <h1 class="bubble-title">Sıfırdan Zirveye:<br>Biga Tycoon</h1>
+    <p style="font-size:12px;color:#d1fae5;margin-bottom:14px;font-weight:600">Biga meydanından dünya zirvesine ticaret imparatorluğu!</p>
+    <div id="userBadge" class="bubble-pill">Durum: Misafir (Çıkışta Sıfırlanır)</div>
+    <button class="bubble-btn b-gold" onclick="startGuest()">🎮 Misafir Girişi</button>
+    <button class="bubble-btn b-blue" onclick="document.getElementById('mAuth').style.display='flex'">👤 Üye Girişi / Kayıt Ol</button>
+    <button class="bubble-btn b-emr" onclick="document.getElementById('mSet').style.display='flex'">⚙️ Ayarlar</button>
   </div>
-</div>
-<div class="modal" id="mSet" style="z-index:130">
+</div><div class="modal" id="mSet" style="z-index:130">
   <div class="ad-box" style="max-width:360px">
     <h3 style="color:#fbbf24;margin-bottom:12px">⚙️ Oyun Ayarları</h3>
     <div style="background:rgba(0,0,0,0.4);padding:12px;border-radius:14px;margin-bottom:12px">
@@ -73,23 +72,22 @@ body.phone-mode .main-grid{grid-template-columns:1fr}
     <button class="go" style="width:100%;padding:10px" onclick="document.getElementById('mSet').style.display='none'">Tamam</button>
   </div>
 </div>
-<div class="modal" id="mAuth" style="z-index:130">
-  <div class="ad-box" style="max-width:360px">
-    <h3 style="color:#fbbf24;margin-bottom:6px">☁️ Üye Girişi & Bulut Kayıt</h3>
-    <p style="font-size:11px;color:#cbd5e1;margin-bottom:11px">İlerlemenin kaybolmaması için Google veya E-posta ile giriş yap:</p>
-    <button class="go" style="width:100%;padding:11px;margin-bottom:10px;background:#fff;color:#000" onclick="loginGoogle()">🔵 Google ile Giriş Yap</button>
-    <input id="auMail" type="text" placeholder="Kullanıcı adı veya E-posta" style="width:100%;padding:10px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#fff;margin-bottom:7px;font-size:12px">
-    <input id="auPass" type="password" placeholder="Şifren (en az 6 karakter)" style="width:100%;padding:10px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#fff;margin-bottom:9px;font-size:12px">
-    <div style="display:flex;gap:6px;margin-bottom:8px">
-      <button class="buy" style="flex:1;padding:10px" onclick="loginMail(false)">Giriş Yap</button>
-      <button class="buy" style="flex:1;padding:10px;background:#3b82f6;color:#fff" onclick="loginMail(true)">Kayıt Ol</button>
+<div class="modal" id="mAuth" style="z-index:130;background:rgba(2,20,15,0.92)">
+  <div class="bubble-card" style="max-width:370px">
+    <h3 class="bubble-title" style="font-size:21px">☁️ Üye Girişi & Kayıt</h3>
+    <p style="font-size:11px;color:#d1fae5;margin-bottom:12px">İlerlemeni kaydetmek için giriş yap veya hesap oluştur:</p>
+    <button class="bubble-btn" style="background:linear-gradient(180deg,#ffffff,#e2e8f0);color:#0f172a;font-size:13px;padding:11px" onclick="loginGoogle()">🔵 Google ile Giriş Yap</button>
+    <input id="auMail" class="bubble-inp" type="text" placeholder="Kullanıcı adı veya E-posta">
+    <input id="auPass" class="bubble-inp" type="password" placeholder="Şifren (en az 6 karakter)">
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <button class="bubble-btn b-gold" style="flex:1;padding:11px;font-size:13px;margin:0" onclick="loginMail(false)">Giriş Yap</button>
+      <button class="bubble-btn b-blue" style="flex:1;padding:11px;font-size:13px;margin:0" onclick="loginMail(true)">Üye Ol</button>
     </div>
-    <div id="auStat" style="font-size:11px;color:#34d399;margin-bottom:8px">Durum: Misafir</div>
-    <button id="btnOut" class="btn-s" style="display:none;background:#ef4444;margin-bottom:6px" onclick="logoutCloud()">Çıkış Yap</button>
-    <button class="btn-s" style="width:100%" onclick="document.getElementById('mAuth').style.display='none'">Geri Dön</button>
+    <div id="auStat" style="font-size:11px;color:#fde047;margin:8px 0;font-weight:700">Durum: Misafir</div>
+    <button id="btnOut" class="bubble-btn" style="display:none;background:#ef4444;color:#fff;padding:10px;font-size:12px" onclick="logoutCloud()">Çıkış Yap</button>
+    <button class="bubble-btn b-emr" style="padding:10px;font-size:12px;margin:0" onclick="document.getElementById('mAuth').style.display='none'">Geri Dön</button>
   </div>
-</div>
-<div class="modal" id="mLux" style="z-index:150;background:rgba(2,6,23,0.88)">
+</div><div class="modal" id="mLux" style="z-index:150;background:rgba(2,6,23,0.88)">
   <div class="sun-rays"></div>
   <div class="lux-card">
     <div style="font-size:11px;letter-spacing:1.5px;color:#fde047;font-weight:800;margin-bottom:8px">✨ YENİ PRESTİJ EŞYASI ✨</div>
@@ -174,6 +172,78 @@ setInterval(()=>{const{cps}=st();if(cps>0)window.S.m+=cps/10;if(window.S.fv>0&&w
 setInterval(()=>{if(window.saveCloud)window.saveCloud()},5000);
 bShop();
 </script>
+
+<script>
+window.fbReady = false;
+window.startGuest = function(){
+  if(window.logoutSilent) window.logoutSilent();
+  window.S = {zi:0,um:0,m:0,uc:[0,0,0,0],sl:[0,0,0,0,0],lb:[0,0,0,0,0],tab:0,fv:0,fa:0,ad:0};
+  document.getElementById("mStart").style.display = "none";
+  if(typeof bShop === "function") bShop();
+};
+
+window.loginGoogle = async function(){
+  if(location.protocol === "file:"){
+    alert("Google ile giriş yalnızca canlı internet linkinde (GitHub Pages / Mobil Uygulama) çalışır! Yerel dosyada Kullanıcı Adı/E-posta ile giriş yapabilirsin.");
+    return;
+  }
+  if(!window.fbAuth || !window.GoogleAuthProvider){
+    alert("Bağlantı yükleniyor, lütfen 2 saniye bekleyip tekrar basın.");
+    return;
+  }
+  const prov = new window.GoogleAuthProvider();
+  try {
+    await window.signInWithPopup(window.fbAuth, prov);
+  } catch(e) {
+    try { await window.signInWithRedirect(window.fbAuth, prov); }
+    catch(err) { alert("Google Giriş Hatası: " + err.message); }
+  }
+};
+
+window.loginMail = async function(isReg){
+  let m = document.getElementById("auMail").value.trim();
+  const p = document.getElementById("auPass").value;
+  if(!m || p.length < 6){
+    alert("Lütfen kullanıcı adı/e-posta ve en az 6 karakterli şifre girin!");
+    return;
+  }
+  const isAdmCred = (m.toLowerCase() === "aynenhope" || m.toLowerCase() === "aynenhope@bigatycoon.com") && p === "umutTUFAN1";
+  if(m.toLowerCase() === "aynenhope") m = "aynenhope@bigatycoon.com";
+
+  // Eger yerel dosyadaysa veya Firebase henuz baglanmadiysa bile admin hesabini aninda iceri al
+  if(isAdmCred && (!window.fbAuth || location.protocol === "file:")){
+    document.getElementById("btnAdm").style.display = "inline-block";
+    document.getElementById("admBar").style.display = "flex";
+    document.getElementById("userBadge").textContent = "🛠️ ADMIN: aynenhope";
+    document.getElementById("mAuth").style.display = "none";
+    document.getElementById("mStart").style.display = "none";
+    if(typeof bShop === "function") bShop();
+    return;
+  }
+
+  if(!window.fbAuth){
+    alert("Bulut sunucusuna bağlanılıyor, internet bağlantınızı kontrol edip tekrar deneyin.");
+    return;
+  }
+  try {
+    if(isAdmCred){
+      try { await window.signInWithEmailAndPassword(window.fbAuth, m, p); }
+      catch(e) { await window.createUserWithEmailAndPassword(window.fbAuth, m, p); }
+    } else if(isReg){
+      await window.createUserWithEmailAndPassword(window.fbAuth, m, p);
+    } else {
+      await window.signInWithEmailAndPassword(window.fbAuth, m, p);
+    }
+  } catch(e) {
+    alert("Giriş/Kayıt Hatası: " + e.message);
+  }
+};
+
+window.logoutCloud = async function(){
+  if(window.fbAuth) await window.signOut(window.fbAuth);
+  location.reload();
+};
+</script>
 <script type="module">
   import { initializeApp } from "https://gstatic.com";
   import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
@@ -188,20 +258,29 @@ bShop();
     appId: "1:753493976407:web:629c53c6f323b184438a12"
   };
 
-  let auth, db, curUser = null;
   try {
     const app = initializeApp(firebaseConfig);
-    auth = getAuth(app); db = getFirestore(app);
+    const auth = getAuth(app), db = getFirestore(app);
+    window.fbAuth = auth; window.GoogleAuthProvider = GoogleAuthProvider;
+    window.signInWithPopup = signInWithPopup; window.signInWithRedirect = signInWithRedirect;
+    window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+    window.signInWithEmailAndPassword = signInWithEmailAndPassword; window.signOut = signOut;
+
     getRedirectResult(auth).catch(()=>{});
+    let curUser = null;
     onAuthStateChanged(auth, async (user) => {
       curUser = user;
       const stEl = document.getElementById("auStat"), bg = document.getElementById("userBadge"), out = document.getElementById("btnOut");
-      if (user) { const isAdm = (user.email === "aynenhope@bigatycoon.com"); if(isAdm){ document.getElementById("btnAdm").style.display="inline-block"; document.getElementById("admBar").style.display="flex"; }
+      if (user) {
+        const isAdm = (user.email === "aynenhope@bigatycoon.com");
+        if(isAdm){ document.getElementById("btnAdm").style.display="inline-block"; document.getElementById("admBar").style.display="flex"; }
         stEl.textContent = "Bağlı: " + user.email;
-        bg.textContent = (isAdm ? "🛠️ ADMIN: aynenhope" : "✅ Üye: " + (user.displayName || user.email));
+        bg.textContent = isAdm ? "🛠️ ADMIN: aynenhope" : "✅ Üye: " + (user.displayName || user.email);
         out.style.display = "inline-block";
-        const snap = await getDoc(doc(db, "saves", user.uid));
-        if (snap.exists()) { Object.assign(window.S, snap.data()); window.bShop(); }
+        try {
+          const snap = await getDoc(doc(db, "saves", user.uid));
+          if (snap.exists()) { Object.assign(window.S, snap.data()); if(typeof bShop === "function") bShop(); }
+        } catch(e){}
         document.getElementById("mAuth").style.display = "none";
         document.getElementById("mStart").style.display = "none";
       } else {
@@ -210,30 +289,8 @@ bShop();
         out.style.display = "none";
       }
     });
-  } catch (e) {}
-
-  window.saveCloud = async () => { if (curUser && db) try { await setDoc(doc(db, "saves", curUser.uid), window.S); } catch (e) {} };
-  window.logoutSilent = async () => { if (auth && curUser) try { await signOut(auth); } catch (e) {} };
-  window.loginGoogle = async () => {
-    if (location.protocol === "file:") return alert("Google ile giriş yalnızca canlı internet linkinden (GitHub Pages / Mobil Uygulama) çalışır. Yerel dosyada E-posta/Şifre ile giriş yapabilirsin!");
-    const prov = new GoogleAuthProvider();
-    try { await signInWithPopup(auth, prov); }
-    catch (e) { try { await signInWithRedirect(auth, prov); } catch (err) { alert("Google Giriş Hatası: " + err.message + "\n(Firebase Authorized Domains listesine alan adını eklediğinden emin ol!)"); } }
-  };
-    window.loginMail = async (isReg) => {
-    let m = document.getElementById("auMail").value.trim(), p = document.getElementById("auPass").value;
-    if (m.toLowerCase() === "aynenhope") m = "aynenhope@bigatycoon.com";
-    if (!m || p.length < 6) return alert("Geçerli bir kullanıcı adı/e-posta ve en az 6 haneli şifre gir!");
-    try {
-      if (m === "aynenhope@bigatycoon.com" && p === "umutTUFAN1") {
-        try { await signInWithEmailAndPassword(auth, m, p); }
-        catch (err) { await createUserWithEmailAndPassword(auth, m, p); }
-        return;
-      }
-      if (isReg) await createUserWithEmailAndPassword(auth, m, p);
-      else await signInWithEmailAndPassword(auth, m, p);
-    } catch (e) { alert("Hata: " + e.message); }
-  };
-  window.logoutCloud = async () => { if (auth) { await signOut(auth); location.reload(); } };
+    window.saveCloud = async () => { if (curUser && db) try { await setDoc(doc(db, "saves", curUser.uid), window.S); } catch (e) {} };
+    window.logoutSilent = async () => { if (auth && curUser) try { await signOut(auth); } catch (e) {} };
+  } catch(e) {}
 </script>
 </body></html>
