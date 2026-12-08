@@ -17,15 +17,28 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install npm dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
 
-      - name: Sync Capacitor iOS
-        run: npx cap sync ios
+      - name: Setup Capacitor iOS & CocoaPods
+        run: |
+          if [ ! -d "ios/App" ]; then
+            npx cap add ios
+          else
+            npx cap sync ios
+          fi
+          cd ios/App
+          pod install
+          ls -la
+          ls -la App.xcworkspace
 
-      - name: Build iOS project (unsigned archive check)
+      - name: Build iOS project and package IPA
         working-directory: ios/App
         run: |
           xcodebuild -workspace App.xcworkspace \
@@ -34,4 +47,13 @@ jobs:
             -sdk iphoneos \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
-            build
+            CODE_SIGNING_REQUIRED=NO && \
+          mkdir -p Payload && \
+          cp -r build/Build/Products/Debug-iphoneos/App.app Payload/ && \
+          zip -r ../../BigaTycoon-unsigned.ipa Payload
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BigaTycoon-unsigned-ipa
+          path: BigaTycoon-unsigned.ipa
