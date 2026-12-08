@@ -1,256 +1,89 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zenginlik & Popülerlik Simülatörü</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: #0f172a;
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
-
-        .coin-animate {
-            animation: floatUp 1s ease-out forwards;
-        }
-
-        @keyframes floatUp {
-            0% { transform: translateY(0); opacity: 1; }
-            100% { transform: translateY(-100px); opacity: 0; }
-        }
-
-        .gradient-card {
-            background: linear-gradient(145deg, #1e293b, #0f172a);
-            border: 1px solid #334155;
-        }
-
-        .btn-click {
-            transition: transform 0.1s active;
-        }
-        .btn-click:active {
-            transform: scale(0.95);
-        }
-    </style>
-</head>
-<body class="p-4 md:p-8">
-    <div class="max-w-4xl mx-auto">
-        <!-- Header Info -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-            <div class="gradient-card p-6 rounded-2xl text-center">
-                <p class="text-gray-400 text-sm">Cüzdan</p>
-                <h2 class="text-4xl font-extrabold text-yellow-400" id="coin-display">0 🪙</h2>
-            </div>
-            <div class="gradient-card p-6 rounded-2xl text-center">
-                <p class="text-gray-400 text-sm">Popülerlik</p>
-                <h2 class="text-4xl font-extrabold text-pink-500" id="popularity-display">0%</h2>
-            </div>
-            <div class="gradient-card p-6 rounded-2xl text-center">
-                <p class="text-gray-400 text-sm">Saniye Başına Kazanç</p>
-                <h2 class="text-4xl font-extrabold text-green-400" id="auto-display">0 🪙/s</h2>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <!-- Main Click Area -->
-            <div class="flex flex-col items-center justify-center space-y-6">
-                <div class="relative">
-                    <button id="main-click-btn" class="btn-click w-64 h-64 rounded-full bg-gradient-to-br from-yellow-400 to-orange-600 shadow-[0_0_50px_rgba(234,179,8,0.3)] flex items-center justify-center text-6xl">
-                        💰
-                    </button>
-                    <div id="click-particle-container" class="absolute inset-0 pointer-events-none"></div>
-                </div>
-                <p class="text-gray-400 italic">Zengin olmak için tıkla!</p>
-                <div class="bg-blue-900/30 p-4 rounded-lg w-full text-center">
-                    <p>Tıklama Gücü: <span id="click-power-display" class="font-bold text-white">1</span></p>
-                </div>
-            </div>
-
-            <!-- Shops -->
-            <div class="space-y-6">
-                <!-- Upgrades -->
-                <div class="gradient-card p-6 rounded-2xl">
-                    <h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Geliştirmeler</h3>
-                    <div class="space-y-3" id="upgrades-container">
-                        <!-- Dynamic Content -->
-                    </div>
-                </div>
-
-                <!-- Luxury Items -->
-                <div class="gradient-card p-6 rounded-2xl border-pink-500/30">
-                    <h3 class="text-xl font-bold mb-4 border-b border-pink-900 pb-2 text-pink-400">Lüks Eşyalar (Popülerlik)</h3>
-                    <div class="space-y-3" id="luxury-container">
-                        <!-- Dynamic Content -->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Game State
-        let state = {
-            coins: 0,
-            clickPower: 1,
-            autoCoins: 0,
-            popularity: 0,
-            inventory: []
-        };
-
-        const upgrades = [
-            { id: 'u1', name: 'Hızlı Parmaklar', desc: 'Tıklama gücünü +1 artırır', cost: 15, type: 'click', power: 1, owned: 0 },
-            { id: 'u2', name: 'Çay İşçisi', desc: 'Saniyede 1 coin kazandırır', cost: 50, type: 'auto', power: 1, owned: 0 },
-            { id: 'u3', name: 'Yatırım Danışmanı', desc: 'Saniyede 10 coin kazandırır', cost: 250, type: 'auto', power: 10, owned: 0 },
-            { id: 'u4', name: 'Coin Fabrikası', desc: 'Saniyede 50 coin kazandırır', cost: 1000, type: 'auto', power: 50, owned: 0 },
-            { id: 'u5', name: 'Kripto Madeni', desc: 'Saniyede 250 coin kazandırır', cost: 5000, type: 'auto', power: 250, owned: 0 },
-        ];
-
-        const luxuries = [
-            { id: 'l1', name: 'Orange 18 Pro Max', cost: 1000, pop: 5, desc: 'Dünyanın en güçlü "telefonu"' },
-            { id: 'l2', name: 'Volt Roadster', cost: 10000, pop: 15, desc: 'Sessiz ve çok hızlı bir elektrikli araç' },
-            { id: 'l3', name: 'Goochi Çanta', cost: 50000, pop: 20, desc: 'Moda dünyasında prestij' },
-            { id: 'l4', name: 'RollX Saat', cost: 200000, pop: 30, desc: 'Zamanı altınla ölçün' },
-            { id: 'l5', name: 'Özel Ada', cost: 1000000, pop: 50, desc: 'Kimsenin sizi bulamayacağı bir yer' },
-        ];
-
-        // UI Elements
-        const coinDisplay = document.getElementById('coin-display');
-        const popularityDisplay = document.getElementById('popularity-display');
-        const autoDisplay = document.getElementById('auto-display');
-        const clickPowerDisplay = document.getElementById('click-power-display');
-        const upgradesContainer = document.getElementById('upgrades-container');
-        const luxuryContainer = document.getElementById('luxury-container');
-        const mainClickBtn = document.getElementById('main-click-btn');
-        const clickParticleContainer = document.getElementById('click-particle-container');
-
-        // Initialize Shops
-        function initShops() {
-            upgrades.forEach(upg => {
-                const div = document.createElement('div');
-                div.className = 'flex justify-between items-center p-3 bg-slate-800 rounded-xl hover:bg-slate-700 transition';
-                div.innerHTML = `
-                    <div>
-                        <p class="font-bold text-sm">${upg.name}</p>
-                        <p class="text-xs text-gray-400">${upg.desc}</p>
-                    </div>
-                    <button onclick="buyUpgrade('${upg.id}')" id="btn-${upg.id}" class="bg-green-600 px-3 py-2 rounded-lg text-xs font-bold">
-                        ${upg.cost} 🪙
-                    </button>
-                `;
-                upgradesContainer.appendChild(div);
-            });
-
-            luxuries.forEach(lux => {
-                const div = document.createElement('div');
-                div.className = 'flex justify-between items-center p-3 bg-slate-800 rounded-xl border border-pink-900/20 hover:bg-slate-700 transition';
-                div.innerHTML = `
-                    <div>
-                        <p class="font-bold text-sm">${lux.name}</p>
-                        <p class="text-xs text-gray-400">${lux.desc}</p>
-                    </div>
-                    <button onclick="buyLuxury('${lux.id}')" id="btn-${lux.id}" class="bg-pink-600 px-3 py-2 rounded-lg text-xs font-bold">
-                        ${lux.cost} 🪙
-                    </button>
-                `;
-                luxuryContainer.appendChild(div);
-            });
-        }
-
-        // Core Logic
-        function updateUI() {
-            coinDisplay.innerText = `${Math.floor(state.coins).toLocaleString()} 🪙`;
-            popularityDisplay.innerText = `${state.popularity}%`;
-            autoDisplay.innerText = `${state.autoCoins} 🪙/s`;
-            clickPowerDisplay.innerText = state.clickPower;
-
-            // Update button costs and availability
-            upgrades.forEach(upg => {
-                const btn = document.getElementById(`btn-${upg.id}`);
-                if (state.coins < upg.cost) {
-                    btn.classList.add('opacity-50');
-                } else {
-                    btn.classList.remove('opacity-50');
-                }
-            });
-
-            luxuries.forEach(lux => {
-                const btn = document.getElementById(`btn-${lux.id}`);
-                if (state.coins < lux.cost) {
-                    btn.classList.add('opacity-50');
-                } else {
-                    btn.classList.remove('opacity-50');
-                }
-            });
-        }
-
-        function buyUpgrade(id) {
-            const upg = upgrades.find(u => u.id === id);
-            if (state.coins >= upg.cost) {
-                state.coins -= upg.cost;
-                upg.owned++;
-                if (upg.type === 'click') {
-                    state.clickPower += upg.power;
-                } else {
-                    state.autoCoins += upg.power;
-                }
-                upg.cost = Math.ceil(upg.cost * 1.3);
-
-                // Update button text
-                const btn = document.getElementById(`btn-${upg.id}`);
-                btn.innerText = `${upg.cost} 🪙`;
-
-                updateUI();
-            }
-        }
-
-        function buyLuxury(id) {
-            const lux = luxuries.find(l => l.id === id);
-            if (state.coins >= lux.cost) {
-                state.coins -= lux.cost;
-                state.popularity = Math.min(100, state.popularity + lux.pop);
-
-                // Disable button to show it's bought
-                const btn = document.getElementById(`btn-${lux.id}`);
-                btn.innerText = 'SATIN ALINDI';
-                btn.className = 'bg-gray-600 px-3 py-2 rounded-lg text-xs font-bold';
-                btn.disabled = true;
-
-                updateUI();
-            }
-        }
-
-        // Click Interaction
-        mainClickBtn.addEventListener('click', (e) => {
-            state.coins += state.clickPower;
-
-            // Visual effect
-            const particle = document.createElement('div');
-            particle.className = 'coin-animate text-xl absolute';
-            particle.innerText = `+${state.clickPower}`;
-            particle.style.left = `${e.clientX - 20}px`;
-            particle.style.top = `${e.clientY - 20}px`;
-            document.body.appendChild(particle);
-
-            setTimeout(() => {
-                particle.remove();
-            }, 1000);
-
-            updateUI();
-        });
-
-        // Game Loop (Auto Coins)
-        setInterval(() => {
-            state.coins += (state.autoCoins / 10);
-            updateUI();
-        }, 100);
-
-        // Start
-        initShops();
-        updateUI();
-    </script>
-</body>
-</html>
+﻿<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Biga'dan Zirveye Tycoon</title><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;user-select:none}
+body{background:#090d16;color:#f8fafc;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;min-height:100vh;background:#111827;display:flex;flex-direction:column;justify-content:space-between;border-x:1px solid #1e293b}
+.top{padding:10px 12px;background:#1e293b;border-bottom:1px solid #334155}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pill{background:#fbbf2422;border:1px solid #fbbf24;color:#fbbf24;padding:4px 10px;border-radius:99px;font-weight:700;font-size:12px}
+.btn-s{background:#3b82f6;border:none;color:#fff;padding:5px 11px;border-radius:99px;font-weight:700;font-size:12px;cursor:pointer}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.box{background:#0f172a;padding:7px;border-radius:10px;text-align:center}
+.lbl{font-size:10px;color:#94a3b8}.val{font-size:15px;font-weight:800}
+.news{background:#ec489922;color:#fbcfe8;padding:6px 10px;font-size:11px;text-align:center;font-weight:600}
+.mid{padding:10px 12px;text-align:center}
+.bar{height:8px;background:#1e293b;border-radius:99px;overflow:hidden;margin-bottom:8px}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#ef4444);transition:width .1s}
+.coin{width:112px;height:112px;border-radius:50%;border:5px solid #fde047;background:radial-gradient(#fef08a,#d97706);font-size:46px;cursor:pointer;box-shadow:0 0 25px #f59e0b55}
+.coin:active{transform:scale(.9)}
+.dest{margin-top:8px;background:#0f172a;border:1px dashed #fbbf2466;padding:8px 10px;border-radius:11px;display:flex;justify-content:space-between;align-items:center;text-align:left;font-size:11px}
+.go{background:linear-gradient(90deg,#f59e0b,#ec4899);border:none;color:#fff;padding:8px 11px;border-radius:8px;font-weight:800;font-size:11px;cursor:pointer}
+.go:disabled{background:#334155;color:#64748b}
+.ads{display:flex;gap:6px;margin-top:7px}
+.ad{flex:1;padding:6px;border-radius:8px;border:1px solid #fbbf2455;background:#fbbf2418;color:#fde047;font-weight:700;font-size:11px;cursor:pointer}
+.tabs{display:flex;background:#0f172a;border-top:1px solid #1e293b}
+.tab{flex:1;padding:9px 2px;background:0;border:0;color:#94a3b8;font-weight:700;font-size:12px;cursor:pointer;border-bottom:3px solid transparent}
+.tab.act{color:#fff;border-color:#fbbf24;background:#1e293b55}
+.shop{flex:1;padding:10px;overflow-y:auto;max-height:44vh}
+.card{background:#1e293b;padding:9px 11px;border-radius:10px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.buy{background:#10b981;border:0;color:#052e16;padding:7px 11px;border-radius:8px;font-weight:800;font-size:12px;cursor:pointer;min-width:85px}
+.buy:disabled{background:#334155;color:#64748b}
+.bet-opt{padding:6px 4px;border:1px solid #475569;background:#0f172a;color:#fff;border-radius:6px;font-size:10px;font-weight:700;cursor:pointer}
+.bet-opt.sel{background:#fbbf24;color:#000}
+.modal{position:fixed;inset:0;background:#050a14f2;z-index:99;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.mcard{width:100%;max-width:420px;background:#1e293b;padding:10px;border-radius:10px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
+.fl{position:fixed;pointer-events:none;font-weight:900;color:#fde047;animation:up .7s forwards;z-index:99}@keyframes up{to{opacity:0;transform:translateY(-50px)}}
+</style></head><body>
+<div class="modal" id="mMap"><h2 style="color:#fbbf24;margin-bottom:10px">🗺️ Yolculuk Haritası</h2><div id="mList" style="width:100%;max-width:420px;max-height:65vh;overflow-y:auto"></div><button onclick="mMap.style.display='none'" class="btn-s" style="margin-top:10px">Kapat</button></div>
+<div class="modal" id="mTr"><div id="trR" style="color:#94a3b8"></div><h2 id="trT" style="color:#fbbf24;margin:8px 0"></h2><div id="trE" style="font-size:52px">🚐</div><div id="trB" style="color:#34d399;margin-top:8px;font-weight:700"></div></div>
+<div class="app"><div class="top"><div class="row"><div class="pill" id="locP">🇹🇷 Biga (1x)</div><div><button class="btn-s" onclick="snd=!snd;this.textContent=snd?'🔊':'🔇'">🔊</button> <button class="btn-s" onclick="openM()">🗺️ Harita</button></div></div><div class="hud"><div class="box"><div class="lbl">Cüzdan</div><div class="val" style="color:#fbbf24" id="vM">0</div></div><div class="box"><div class="lbl">Gelir/Sn</div><div class="val" style="color:#34d399" id="vP">0/s</div></div><div class="box"><div class="lbl">Güç</div><div class="val" style="color:#f472b6" id="vG">1.0x</div></div></div></div>
+<div class="news" id="news">📰 Biga meydanında sıfırdan zirveye yolculuk başladı!</div>
+<div class="mid"><div class="bar"><div class="fill" id="fFill"></div></div><button class="coin" id="cBtn">💰</button><div id="cLbl" style="margin-top:5px;font-weight:700;font-size:12px">Tık: +1 🪙</div><div class="dest"><div><span style="color:#94a3b8">Sıradaki Durak:</span><br><strong id="dName" style="color:#fde047">Çanakkale Merkez</strong><br><span id="dTic">🚐 Biga Grup Çanakkale Minibüs Bileti</span></div><button class="go" id="dBtn" onclick="goNext()">8.5B 🪙 Al</button></div><div class="ads"><button class="ad" onclick="ad('2x')">📺 Reklam: 60sn 2x Hız</button><button class="ad" onclick="ad('cash')">📺 Reklam: +100 / Nakit</button></div></div>
+<div class="tabs"><button class="tab act" id="t0" onclick="sTab(0)">🏢 İşletme</button><button class="tab" id="t1" onclick="sTab(1)">🤝 Destekçi</button><button class="tab" id="t2" onclick="sTab(2)">💎 Lüks</button><button class="tab" id="t3" onclick="sTab(3)">⚽ Bahis & Borsa</button></div>
+<div class="shop" id="shop"></div></div>
+<script>
+const ctx=new(window.AudioContext||window.webkitAudioContext)();let snd=true;
+function tone(f,t="sine",d=0.1,v=0.1,delay=0){if(!snd)return;if(ctx.state==="suspended")ctx.resume();const now=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=t;o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(v,now);g.gain.exponentialRampToValueAtTime(0.001,now+d);o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+d)}
+const SFX={
+  coin:()=>{tone(950,"sine",0.06,0.06);tone(1280,"sine",0.08,0.04,0.03)},
+  buy:()=>{tone(520,"triangle",0.09,0.12);tone(780,"sine",0.14,0.12,0.07)},
+  ticket:()=>{tone(1500,"square",0.08,0.09);tone(1500,"square",0.12,0.09,0.12)},
+  vehicle:(em)=>{if(em==="🚐"||em==="🚌"||em==="🚗"){tone(140,"sawtooth",0.4,0.12);tone(320,"square",0.15,0.08,0.1);tone(320,"square",0.2,0.08,0.3)}else if(em==="🚇"||em==="🚄"){tone(220,"sawtooth",0.5,0.1);tone(640,"sine",0.4,0.1,0.15)}else{tone(110,"sawtooth",0.7,0.14);tone(440,"sine",0.5,0.08,0.2)}},
+  whistle:()=>{for(let i=0;i<6;i++)tone(2800+(i%2)*250,"sine",0.05,0.12,i*0.05);tone(2900,"sine",0.35,0.12,0.3)},
+  goal:()=>{[523,659,784,1046].forEach((n,i)=>tone(n,"triangle",0.25,0.15,i*0.1))},
+  lose:()=>{tone(300,"sawtooth",0.25,0.12);tone(210,"sawtooth",0.4,0.12,0.22)}
+};
+const Z=[
+  {n:"🇹🇷 Çanakkale • Biga",m:1,req:8500,tic:"🚐 Biga Grup Çanakkale Minibüs Bileti",em:"🚐",nw:"Biga meydanda bozuk paraları sayıp Çanakkale bileti biriktiriyorsun!",u:[["🥐 Biga Peynir Tatlıcısı","+2 Tık",25,2,0],["☕ Kıraathane Çay Ocağı","+5/s",110,0,5],["🚜 Traktör & Pulluk Tamircisi","+24/s",520,4,24],["🥩 Biga Köfte Salonu","+110/s",2400,15,110]],s:[["🧔 Kahveci Emmi","+%25 Gelir",350,0.25],["📣 Pazarcı Rıza Abi","+%50 Gelir",1600,0.5]],l:[["⌚ Çakma Casio Saat","+10% Pop",250,10],["🛵 İkinci El Mobilet","+25% Pop",1400,25]]},
+  {n:"🇹🇷 Çanakkale • Merkez",m:2.8,req:480000,tic:"🚌 Troya Otobüs İstanbul Bileti",em:"🚌",nw:"Kordon'da rüzgara karşı Troya Otobüs bileti için para kasıyorsun!",u:[["🍢 Kordon Midye & Kokoreç","+18 Tık",1500,18,0],["⛴️ Boğaz Feribot Büfesi","+160/s",7500,0,160],["🐴 Truva Atı Hediyelik","+780/s",36000,120,780],["🏨 Çanakkale Boğaz Otel","+3.6B/s",165000,500,3600]],s:[["🎓 ÇOMÜ Öğrenci Grubu","+%40 Gelir",18000,0.4],["⚓ Kaptan Reis","+%80 Gelir",85000,0.8]],l:[["📱 İkinci El Ayfon","+25% Pop",14000,25],["🚗 98 Model Şahin Doğan","+55% Pop",65000,55]]},
+  {n:"🇹🇷 İstanbul • Esenyurt",m:7.5,req:14000000,tic:"🚇 Metrobüs Akbil + Tam Dolum",em:"🚇",nw:"Esenyurt meydanda DİM Market ve dönercilerle hayatta kalma mücadelesi!",u:[["🛒 DİM Market Kasiyerliği","+130 Tık",30000,130,0],["🌯 Tavuk Döner + Ayran","+2.9B/s",150000,0,2900],["🏢 1+0 Stüdyo Emlakçı","+14.5B/s",720000,2200,14500],["🚛 Esenyurt Nakliyat Ambarı","+68B/s",3400000,9500,68000]],s:[["🏃 Metrobüs İticisi","+%60 Gelir",450000,0.6],["📱 TikTok Yayın Fenomeni","+%110 Gelir",2100000,1.1]],l:[["👟 Abibas Eşofman Takımı","+40% Pop",380000,40],["🚘 Modifiyeli Tofaşk","+90% Pop",1800000,90]]},
+  {n:"🇹🇷 İstanbul • Bakırköy",m:22,req:320000000,tic:"🚗 Orta Sınıf Sıfır Otomobil",em:"🚗",nw:"Artık metrobüse binmiyorsun, hedef sıfır araba alıp Bebek'e taşınmak!",u:[["☕ Starbaks Kahve Standı","+1.6B Tık",700000,1600,0],["📦 Trenyol Kargo Acentesi","+68B/s",3600000,0,68000],["🚘 Sahibindem Oto Galeri","+340B/s",18000000,50000,340000],["🏥 Özel Estetik Kliniği","+1.6Mn/s",85000000,220000,1600000]],s:[["💼 Plaza Beyaz Yakalısı","+%85 Gelir",12000000,0.85],["📸 Magazin Muhabiri","+%150 Gelir",55000000,1.5]],l:[["⌚ İsviçre Çakması Saat","+65% Pop",10000000,65],["🏎️ Orta Sınıf Sıfır Araba","+140% Pop",48000000,140]]},
+  {n:"🇹🇷 İstanbul • Bebek",m:65,req:8500000000,tic:"✈️ THK AnadoluKuş New York Bileti",em:"✈️",nw:"Bebek sahilde Götür kuryeleri bile lüks yatlara sipariş taşıyor!",u:[["🛵 Götür Hızlı Teslimat","+35B Tık",18000000,35000,0],["💎 Nişantaşı Mücevher Evi","+1.5Mn/s",90000000,0,1500000],["🏦 Boğaz Yatırım Bankası","+7.5Mn/s",450000000,1100000,7500000]],s:[["🎩 Sosyete Menajeri","+%130 Gelir",300000000,1.3],["📺 Medya İmparatoru","+%230 Gelir",1400000000,2.3]],l:[["🛥️ Boğaz'da Özel Yat","+120% Pop",250000000,120],["🏰 Tarihi Boğaz Yalısı","+260% Pop",1200000000,260]]},
+  {n:"🇺🇸 New York • Manhattan",m:200,req:220000000000,tic:"🚄 Şinkansen Tokyo Shibuya Bileti",em:"🚄",nw:"Wall Street devleri artık senin hamlelerini takip ediyor!",u:[["📈 Wall Street Hedge Fonu","+800B Tık",450000000,800000,0],["🤖 Silikon Vadisi Yapay Zeka","+45Mn/s",2400000000,0,45000000]],s:[["📊 Wall Street Kurdu","+%200 Gelir",8000000000,2],["🚀 Teknoloji Vizyoneri","+%350 Gelir",35000000000,3.5]],l:[["🏙️ Central Park Çatı Katı","+220% Pop",6500000000,220],["🏝️ Karayipler'de Ada","+450% Pop",30000000000,450]]},
+  {n:"🇯🇵 Tokyo • Shibuya",m:650,req:0,tic:"👑 Dünyanın Zirvesindesin!",em:"👑",nw:"Shibuya kavşağındaki tüm dev ekranlarda senin şirketin dönüyor!",u:[["🍜 Akihabara Robot Kafe","+25Mn Tık",12000000000,25000000,0],["🛰️ Yörünge Uzay İstasyonu","+1.2Mr/s",65000000000,0,1200000000]],s:[["🧠 Yapay Süper Zeka","+%600 Gelir",150000000000,6]],l:[["🌕 Ay'da Elmas Üssü","+1000% Pop",120000000000,1000]]}
+];
+const TEAMS=["Aslansaray","Kanaryabahçe","Kartaltaş","Hamsispor","Başakkent","Gözgöztepe","Karadenizgücü","Eyüpsultan","Mevlanaspor","Erciyesspor","Baklavaspor","Akdenizspor","Yiğidospor","Çayspor"];
+let matches=[],bets={},liveMatch=null,matchTimer=120,stockPrice=100,stockOwned=0;
+let S={zi:0,um:0,m:0,uc:[0,0,0,0],sb:[0,0],lb:[0,0],tab:0,fv:0,fa:0,ad:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem("biga_v10")||"{}"))}catch(e){}
+function genMatches(){const pool=[...TEAMS].sort(()=>Math.random()-0.5);matches=[0,1,2].map(i=>({id:i,home:pool[i*2],away:pool[i*2+1]}));bets={};matchTimer=120;if(S.tab===3)bShop()}
+genMatches();
+setInterval(()=>{if(!liveMatch){matchTimer--;if(matchTimer<=0)genMatches();const mt=document.getElementById("mTimer");if(mt)mt.textContent=matchTimer+"sn"}},1000);
+setInterval(()=>{stockPrice=Math.max(20,Math.round(stockPrice*(0.85+Math.random()*0.32)));const sp=document.getElementById("stkP");if(sp)sp.textContent=stockPrice+" 🪙"},4000);
+const fmt=n=>n>=1e9?(n/1e9).toFixed(2)+"Mr":n>=1e6?(n/1e6).toFixed(2)+"Mn":n>=1e3?(n/1e3).toFixed(1)+"B":Math.floor(n).toLocaleString("tr-TR");
+function st(){const z=Z[S.zi];let bc=1,bp=0,pop=0,sb=0;z.u.forEach((x,i)=>{bc+=(S.uc[i]||0)*x[3];bp+=(S.uc[i]||0)*x[4]});z.s.forEach((x,i)=>{if(S.sb[i])sb+=x[3]});z.l.forEach((x,i)=>{if(S.lb[i])pop+=x[3]});const now=Date.now(),tm=z.m*(1+pop/100)*(1+sb)*(S.fa>now?2:1)*(S.ad>now?2:1);return{cp:bc*tm,cps:bp*tm,pop,tm,z}}
+function selBet(mid,pick){if(liveMatch)return;if(bets[mid]===pick)delete bets[mid];else{if(!bets[mid]&&Object.keys(bets).length>=2){alert("Aynı anda en fazla 2 maça bahis yapabilirsin!");return}bets[mid]=pick}SFX.coin();bShop()}
+function startMatches(){const keys=Object.keys(bets);if(!keys.length||liveMatch)return;const stake=Math.floor(S.m*0.25);if(stake<10){alert("Bahis için cüzdanında en az 40 🪙 olmalı (Cüzdanın %25'i oynanır)!");return}S.m-=stake;SFX.whistle();let sec=0,scores={};keys.forEach(k=>scores[k]=[0,0]);liveMatch={sec:0,scores,stake};bShop();const iv=setInterval(()=>{sec++;liveMatch.sec=sec;keys.forEach(k=>{if(Math.random()<0.28){if(Math.random()<0.56)scores[k][0]++;else scores[k][1]++;SFX.goal()}});bShop();if(sec>=10){clearInterval(iv);SFX.whistle();let wonCount=0;keys.forEach(k=>{const[hs,as]=scores[k],res=hs>as?"1":hs===as?"X":"2";if(bets[k]===res)wonCount++});if(wonCount===keys.length){const winAmt=Math.round(stake*1.2);S.m+=winAmt;SFX.goal();alert("TEBRİKLER! Tüm tahminlerin tuttu! Kazanç: +"+fmt(winAmt)+" 🪙")}else{SFX.lose();alert("KAYBETTİN! Maç sonuçları tutmadı, "+fmt(stake)+" 🪙 gitti!")}liveMatch=null;genMatches();upd()}},1000)}
+function bShop(){const z=Z[S.zi],box=document.getElementById("shop");if(S.tab===0)box.innerHTML=z.u.map((x,i)=>`<div class="card"><div><h4>${x[0]} <span id="uc_${i}" style="color:#fbbf24">(0)</span></h4><p style="font-size:11px;color:#94a3b8">${x[1]}</p></div><button class="buy" id="ub_${i}" onclick="bU(${i})"></button></div>`).join("");else if(S.tab===1)box.innerHTML=z.s.map((x,i)=>`<div class="card"><div><h4>${x[0]}</h4><p style="font-size:11px;color:#94a3b8">${x[1]}</p></div><button class="buy" style="background:#3b82f6;color:#fff" id="sb_${i}" onclick="bS(${i})"></button></div>`).join("");else if(S.tab===2)box.innerHTML=z.l.map((x,i)=>`<div class="card"><div><h4>${x[0]}</h4><p style="font-size:11px;color:#94a3b8">${x[1]}</p></div><button class="buy" style="background:#ec4899;color:#fff" id="lb_${i}" onclick="bL(${i})"></button></div>`).join("");else{const keys=Object.keys(bets);box.innerHTML=`<div class="card" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>⚽ Süper Lig İddaa (1.20x Oran)</strong><span style="font-size:11px;color:#fbbf24">${liveMatch?"⏱️ "+liveMatch.sec+"/10sn":"Yenilenme: <span id='mTimer'>"+matchTimer+"sn</span> | "+keys.length+"/2"}</span></div>${matches.map(m=>`<div style="background:#0f172a;padding:7px;border-radius:8px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>🏠 ${m.home}</span><strong>${liveMatch&&liveMatch.scores[m.id]?liveMatch.scores[m.id][0]+" - "+liveMatch.scores[m.id][1]:"VS"}</strong><span>${m.away} ✈️</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px"><button class="bet-opt ${bets[m.id]==='1'?'sel':''}" onclick="selBet(${m.id},'1')">1 (${m.home})</button><button class="bet-opt ${bets[m.id]==='X'?'sel':''}" onclick="selBet(${m.id},'X')">X (Berabere)</button><button class="bet-opt ${bets[m.id]==='2'?'sel':''}" onclick="selBet(${m.id},'2')">2 (${m.away})</button></div></div>`).join("")}<button class="go" style="width:100%;padding:9px" onclick="startMatches()" ${!keys.length||liveMatch?"disabled":""}>${liveMatch?"Maçlar Oynanıyor...":"🎲 Maçı Başlat (Bahis: "+fmt(Math.floor(S.m*0.25))+" 🪙)"}</button></div><div class="card"><div><h4>📈 Borsa BIST-100 Hissesi</h4><p style="font-size:11px;color:#94a3b8">Fiyat: <strong id="stkP" style="color:#fbbf24">${stockPrice} 🪙</strong> | Elde: ${stockOwned}</p></div><div style="display:flex;gap:4px"><button class="buy" style="min-width:52px" onclick="if(S.m>=stockPrice){S.m-=stockPrice;stockOwned++;SFX.buy();bShop()}">Al</button><button class="buy" style="min-width:52px;background:#ef4444;color:#fff" onclick="if(stockOwned>0){S.m+=stockPrice;stockOwned--;SFX.coin();bShop()}">Sat</button></div></div>`}upd()}
+function sTab(t){S.tab=t;[0,1,2,3].forEach(i=>document.getElementById("t"+i).classList.toggle("act",i===t));bShop()}
+function bU(i){const z=Z[S.zi],co=Math.round(z.u[i][2]*Math.pow(1.35,S.uc[i]||0));if(S.m>=co){S.m-=co;S.uc[i]=(S.uc[i]||0)+1;SFX.buy();upd()}}
+function bS(i){const z=Z[S.zi];if(!S.sb[i]&&S.m>=z.s[i][2]){S.m-=z.s[i][2];S.sb[i]=1;SFX.buy();upd()}}
+function bL(i){const z=Z[S.zi];if(!S.lb[i]&&S.m>=z.l[i][2]){S.m-=z.l[i][2];S.lb[i]=1;SFX.buy();upd()}}
+document.getElementById("cBtn").onpointerdown=e=>{const{cp}=st();S.m+=cp;SFX.coin();if(S.fa<=Date.now()){S.fv=Math.min(100,S.fv+6);if(S.fv>=100){S.fa=Date.now()+15000;S.fv=0;SFX.goal()}}const d=document.createElement("div");d.className="fl";d.style.left=e.clientX+"px";d.style.top=e.clientY+"px";d.textContent="+"+fmt(cp)+"🪙";document.body.appendChild(d);setTimeout(()=>d.remove(),700);upd()};
+function goNext(){const z=Z[S.zi];if(S.zi>=Z.length-1||S.m<z.req)return;const nxt=Z[S.zi+1];SFX.ticket();setTimeout(()=>SFX.vehicle(z.em),250);document.getElementById("trR").textContent=z.n+" ➔ "+nxt.n;document.getElementById("trT").textContent=z.tic+" Alındı!";document.getElementById("trE").textContent=z.em;document.getElementById("trB").textContent="Yeni Bölge Gücü: "+nxt.m+"x!";document.getElementById("mTr").style.display="flex";setTimeout(()=>{S.zi++;if(S.zi>S.um)S.um=S.zi;S.m=0;S.uc=[0,0,0,0];S.sb=[0,0];S.lb=[0,0];document.getElementById("mTr").style.display="none";bShop()},2200)}
+function openM(){document.getElementById("mList").innerHTML=Z.map((x,i)=>`<div class="mcard" style="border:2px solid ${i===S.zi?"#fbbf24":i<=S.um?"#10b981":"#334155"}"><div><strong>${x.n}</strong><br><span style="font-size:11px;color:#94a3b8">Güç: ${x.m}x</span></div><span>${i===S.zi?"📍 Buradasın":i<=S.um?"✅ Açıldı":"🔒 Kilitli"}</span></div>`).join("");document.getElementById("mMap").style.display="flex"}
+function ad(t){SFX.goal();if(t==="2x")S.ad=Date.now()+60000;else{const{cps,cp}=st();S.m+=Math.max(100,Math.round(cps*30+cp*35))}upd()}
+function upd(){const{cp,cps,pop,tm,z}=st(),now=Date.now();document.getElementById("locP").textContent=z.n+" ("+z.m+"x)";document.getElementById("vM").textContent=fmt(S.m)+" 🪙";document.getElementById("vP").textContent=fmt(cps)+"/s";document.getElementById("vG").textContent="%"+pop+" ("+tm.toFixed(1)+"x)";document.getElementById("news").textContent="📰 "+z.nw;document.getElementById("cLbl").textContent="Tık: +"+fmt(cp)+" 🪙";document.getElementById("fFill").style.width=(S.fa>now?((S.fa-now)/15000*100):S.fv)+"%";if(S.zi<Z.length-1){const nxt=Z[S.zi+1];document.getElementById("dName").textContent=nxt.n;document.getElementById("dTic").textContent=z.tic;const b=document.getElementById("dBtn");b.textContent=fmt(z.req)+" 🪙 Al";b.disabled=S.m<z.req}else{document.getElementById("dName").textContent="Zirvedesin!";document.getElementById("dTic").textContent="👑 İmparator";document.getElementById("dBtn").disabled=true;document.getElementById("dBtn").textContent="Tamamlandı"}if(S.tab===0)z.u.forEach((x,i)=>{const co=Math.round(x[2]*Math.pow(1.35,S.uc[i]||0));const uEl=document.getElementById("uc_"+i),b=document.getElementById("ub_"+i);if(uEl)uEl.textContent="("+(S.uc[i]||0)+")";if(b){b.textContent=fmt(co)+" 🪙";b.disabled=S.m<co}});else if(S.tab===1)z.s.forEach((x,i)=>{const b=document.getElementById("sb_"+i);if(b){b.textContent=S.sb[i]?"Aktif ✅":fmt(x[2])+" 🪙";b.disabled=!!S.sb[i]||S.m<x[2]}});else if(S.tab===2)z.l.forEach((x,i)=>{const b=document.getElementById("lb_"+i);if(b){b.textContent=S.lb[i]?"Alındı ✅":fmt(x[2])+" 🪙";b.disabled=!!S.lb[i]||S.m<x[2]}})}
+setInterval(()=>{const{cps}=st();if(cps>0)S.m+=cps/10;if(S.fv>0&&S.fa<=Date.now())S.fv=Math.max(0,S.fv-1.5);upd()},100);
+setInterval(()=>localStorage.setItem("biga_v10",JSON.stringify(S)),3000);
+bShop();
+</script></body></html>
