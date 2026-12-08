@@ -1,5 +1,9 @@
 name: iOS Build
 
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [ "**" ]
@@ -17,7 +21,7 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install Dependencies & Sync iOS
+      - name: Install Dependencies & Sync Capacitor
         run: |
           npm install
           if [ ! -d "ios" ]; then
@@ -33,8 +37,11 @@ jobs:
           cd ios/App
           if [ -d "App.xcworkspace" ]; then
             xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
-          else
+          elif [ -d "App.xcodeproj" ]; then
             xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+          else
+            echo "Xcode projesi veya workspace bulunamadi"
+            exit 1
           fi
           mkdir -p Payload
           cp -r build/Build/Products/Debug-iphoneos/App.app Payload/
