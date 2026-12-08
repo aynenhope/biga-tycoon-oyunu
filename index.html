@@ -81,7 +81,7 @@ body.phone-mode .main-grid{grid-template-columns:1fr}
     <button type="button" class="pro-btn p-ghost" style="margin-bottom:0" onclick="document.getElementById('mSet').style.display='flex'">⚙️ Ses ve Oyun Ayarları</button>
   </div>
 </div>
-<div class="modal" id="mSet" style="z-index:130"><div class="ad-box" style="max-width:360px"><h3 style="color:#f8fafc;margin-bottom:12px">⚙️ Oyun Ayarları</h3><div style="background:rgba(255,255,255,0.04);padding:12px;border-radius:14px;margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px"><span>🔊 Ses Seviyesi</span><strong id="volLbl" style="color:#fbbf24">%80</strong></div><input type="range" min="0" max="100" value="80" style="width:100%;accent-color:#f59e0b;cursor:pointer" oninput="setVol(this.value)"></div><button type="button" class="pro-btn p-sec" onclick="snd=!snd;document.getElementById('volLbl').textContent=snd?'%'+Math.round((masterVol/0.75)*100):'Kapalı 🔇'">🔇 Sesi Kapat / Aç</button><button type="button" class="pro-btn p-primary" style="margin:0" onclick="document.getElementById('mSet').style.display='none'">Tamam</button></div></div>
+<div class="modal" id="mSet" style="z-index:130"><div class="ad-box" style="max-width:360px"><h3 style="color:#f8fafc;margin-bottom:12px">⚙️ Oyun Ayarları</h3><div style="background:rgba(255,255,255,0.04);padding:12px;border-radius:14px;margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px"><span>🔊 Ses Seviyesi</span><strong id="volLbl" style="color:#fbbf24">%80</strong></div><input type="range" min="0" max="100" value="80" style="width:100%;accent-color:#f59e0b;cursor:pointer" oninput="setVol(this.value)"></div><button type="button" class="pro-btn p-sec" onclick="window.snd=!window.snd;document.getElementById('volLbl').textContent=window.snd?'%'+Math.round((window.masterVol/0.75)*100):'Kapalı 🔇'">🔇 Sesi Kapat / Aç</button><button type="button" class="pro-btn p-primary" style="margin:0" onclick="document.getElementById('mSet').style.display='none'">Tamam</button></div></div>
 <div class="modal" id="mAuth" style="z-index:130"><div class="ad-box" style="max-width:370px"><h3 style="font-size:18px;font-weight:800;color:#f8fafc;margin-bottom:4px">Hesap & Bulut Kayıt</h3><p style="font-size:11px;color:#94a3b8;margin-bottom:14px">İlerlemeni tüm cihazlarda korumak için giriş yap:</p><button type="button" class="pro-btn" style="background:#ffffff;color:#0f172a;font-size:12px;padding:11px" onclick="loginGoogle()">Google Hesabı ile Devam Et</button><div style="font-size:10px;color:#64748b;margin:6px 0 10px;text-transform:uppercase;letter-spacing:1px">veya kullanıcı bilgileriyle</div><input id="auMail" class="pro-inp" type="text" placeholder="Kullanıcı adı veya E-posta"><input id="auPass" class="pro-inp" type="password" placeholder="Şifre (en az 6 karakter)"><label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#e2e8f0;margin:2px 0 11px;cursor:pointer;text-align:left"><input id="auRem" type="checkbox" checked style="width:16px;height:16px;accent-color:#f59e0b;cursor:pointer"> <span>Beni Hatırla (Bilgilerimi kaydet)</span></label><div style="display:flex;gap:8px;margin-bottom:10px"><button type="button" class="pro-btn p-primary" style="flex:1;margin:0;padding:11px" onclick="loginMail(false)">Giriş Yap</button><button type="button" class="pro-btn p-sec" style="flex:1;margin:0;padding:11px" onclick="loginMail(true)">Üye Ol</button></div><div id="auStat" style="font-size:11px;color:#34d399;margin-bottom:10px;font-weight:600">Durum: Misafir</div><button type="button" id="btnOut" class="pro-btn" style="display:none;background:#ef4444;color:#fff;padding:10px;font-size:12px" onclick="logoutCloud()">Oturumu Kapat</button><button type="button" class="pro-btn p-ghost" style="margin:0" onclick="document.getElementById('mAuth').style.display='none'">Vazgeç ve Geri Dön</button></div></div>
 <div class="modal" id="mLux" style="z-index:150;background:rgba(2,6,23,0.88)"><div class="galaxy-stage" id="galStage"></div><div class="sun-rays" id="ray1"></div><div class="sun-rays-2" id="ray2"></div><div class="lux-card" id="luxBox"><div id="luxRank" style="display:inline-block;padding:3px 11px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:1.2px;margin-bottom:8px;background:rgba(251,191,36,0.18);color:#fde047">PRESTİJ SEVİYESİ I</div><div style="font-size:11px;letter-spacing:1.5px;color:#fde047;font-weight:800;margin-bottom:8px">✨ YENİ PRESTİJ EŞYASI ✨</div><div id="luxIcon" style="font-size:74px;margin:10px 0">⌚</div><h2 id="luxName" style="color:#fff;font-size:19px;margin-bottom:6px">Orjin Rolesk Saat</h2><p id="luxBonus" style="color:#34d399;font-size:13px;font-weight:700;margin-bottom:10px">+8% Popülerlik</p><div style="color:#fbbf24;font-size:16px;font-weight:900;margin-bottom:16px">🎊 Tebrikler! 🎊</div><button type="button" class="pro-btn p-primary" style="margin:0" onclick="document.getElementById('mLux').style.display='none';if(document.getElementById('galLayer'))document.getElementById('galLayer').style.display='none'">Tebrikler! 🎉</button></div></div>
 <div class="modal" id="mMap"><h2 style="color:#fbbf24;margin-bottom:10px">🗺️ Dünya İmparatorluk Haritası</h2><div id="mList" style="width:100%;max-width:440px;max-height:66vh;overflow-y:auto"></div><button onclick="document.getElementById('mMap').style.display='none'" class="btn-s" style="margin-top:10px">Kapat</button></div>
@@ -89,11 +89,11 @@ body.phone-mode .main-grid{grid-template-columns:1fr}
 <div class="modal" id="mAd"><div class="ad-box"><div style="font-size:11px;color:#94a3b8;margin-bottom:6px">SPONSORLU ÖDÜLLÜ REKLAM</div><div id="adEmoji" style="font-size:48px;margin:8px 0">🚀</div><h3 id="adHead" style="color:#fbbf24">Biga Grup VIP Seyahat!</h3><p id="adDesc" style="font-size:12px;color:#cbd5e1;margin:8px 0 14px">Şehirlerarası yolculuklarda konforun adresi!</p><div class="bar"><div class="fill" id="adProg"></div></div><div id="adSec" style="font-size:13px;font-weight:800;color:#34d399">Ödül için 5 saniye kaldı...</div></div></div>
 <div class="app"><div class="top"><div class="row"><div class="pill" id="locP">🇹🇷 Biga (1x)</div><div style="display:flex;gap:4px"><button class="btn-s" onclick="document.getElementById('mStart').style.display='flex'">🏠 Menü</button><button class="btn-s" onclick="document.body.classList.toggle('phone-mode')">📱 Mobil</button><button class="btn-s" onclick="openM()">🗺️</button><button id="btnAdm" class="btn-s" style="display:none;background:#d97706" onclick="toggleAdm()">🛠️ Admin</button></div></div><div class="hud"><div class="box"><div class="lbl">Cüzdan</div><div class="val" style="color:#fbbf24" id="vM">0</div></div><div class="box"><div class="lbl">Gelir/Sn</div><div class="val" style="color:#34d399" id="vP">0/s</div></div><div class="box"><div class="lbl">Güç</div><div class="val" style="color:#f472b6" id="vG">1.0x</div></div></div></div><div id="admBar" style="display:none;background:#1e1b4b;border-bottom:2px solid #f59e0b;padding:6px 10px;gap:5px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:11px"><strong style="color:#fbbf24">🛠️ ADMIN:</strong><button class="btn-s" onclick="admZone(-1)">◀ Önceki</button><button class="btn-s" onclick="admZone(1)">Sonraki ▶</button><button class="btn-s" style="background:#10b981;color:#052e16" onclick="window.S.m+=1e8;upd()">+100M 🪙</button><button class="btn-s" style="background:#f59e0b;color:#000" onclick="window.S.m=1e18;upd()">Max Para</button></div><div class="news" id="news">📰 Biga meydanında sıfırdan zirveye yolculuk başladı!</div><div class="main-grid"><div class="mid"><div class="bar"><div class="fill" id="fFill"></div></div><button class="coin" id="cBtn">💰</button><div id="cLbl" style="margin-top:6px;font-weight:700;font-size:12px">Tık: +1 🪙</div><div class="dest"><div><span style="color:#cbd5e1">Sıradaki Durak:</span><br><strong id="dName" style="color:#fde047">Çanakkale Merkez</strong><br><span id="dTic">🚐 Biga Grup Çanakkale Minibüs Bileti</span></div><button class="go" id="dBtn" onclick="goNext()">3.2B 🪙 Al</button></div><div class="ads"><button class="ad" id="btnAd2x" onclick="openAd('2x')">📺 Reklam: 60sn 2x Hız</button><button class="ad" onclick="openAd('cash')">📺 Reklam: +100 / Nakit</button></div></div><div class="right-pane"><div class="tabs"><button class="tab act" id="t0" onclick="sTab(0)">🏢 İşletme</button><button class="tab" id="t1" onclick="sTab(1)">🤝 Yardımcılar</button><button class="tab" id="t2" onclick="sTab(2)">💎 Lüks</button><button class="tab" id="t3" onclick="sTab(3)">⚽ Bahis & Borsa</button></div><div class="shop" id="shop"></div></div></div></div>
 <script>
-const ctx=new(window.AudioContext||window.webkitAudioContext)();let snd=true,masterVol=0.6;
-function setVol(v){masterVol=(v/100)*0.75;snd=v>0;document.getElementById("volLbl").textContent="%"+v}
-function tone(f,t="sine",d=0.1,v=0.1,delay=0){if(!snd)return;if(ctx.state==="suspended")ctx.resume();const now=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=t;o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(v*masterVol,now);g.gain.exponentialRampToValueAtTime(0.001,now+d);o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+d)}
-function noise(dur=0.35,freq=2500,vol=0.09){if(!snd)return;if(ctx.state==="suspended")ctx.resume();const len=ctx.sampleRate*dur,buf=ctx.createBuffer(1,len,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<len;i++)data[i]=Math.random()*2-1;const src=ctx.createBufferSource(),flt=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=buf;flt.type="bandpass";flt.frequency.value=freq;g.gain.setValueAtTime(vol*masterVol,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);src.connect(flt);flt.connect(g);g.connect(ctx.destination);src.start()}
-function playReal(file,fb){if(!snd)return;const a=new Audio("sounds/"+file+".mp3");a.volume=masterVol;a.play().catch(()=>{if(fb)fb()})}
+const ctx=new(window.AudioContext||window.webkitAudioContext)();window.snd=true;window.window.masterVol=0.14;
+function setVol(v){window.masterVol=(v/100)*0.75;snd=v>0;document.getElementById("volLbl").textContent="%"+v}
+function tone(f,t="sine",d=0.1,v=0.1,delay=0){if(!window.snd)return;if(ctx.state==="suspended")ctx.resume();const now=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=t;o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(v*window.masterVol,now);g.gain.exponentialRampToValueAtTime(0.001,now+d);o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+d)}
+function noise(dur=0.35,freq=2500,vol=0.09){if(!window.snd)return;if(ctx.state==="suspended")ctx.resume();const len=ctx.sampleRate*dur,buf=ctx.createBuffer(1,len,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<len;i++)data[i]=Math.random()*2-1;const src=ctx.createBufferSource(),flt=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=buf;flt.type="bandpass";flt.frequency.value=freq;g.gain.setValueAtTime(vol*window.masterVol,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);src.connect(flt);flt.connect(g);g.connect(ctx.destination);src.start()}
+function playReal(file,fb){if(!window.snd)return;const a=new Audio("sounds/"+file+".mp3");a.volume=window.masterVol;a.play().catch(()=>{if(fb)fb()})}
 const SFX={coin:()=>playReal("coin",()=>tone(1050,"sine",0.05,0.05)),tea:()=>playReal("tea",()=>[0,0.09,0.18].forEach((d,i)=>tone(2400+(i%2)*350,"sine",0.07,0.08,d))),hammer:()=>playReal("hammer",()=>{tone(180,"triangle",0.08,0.18);tone(1150,"square",0.18,0.1,0.01)}),grill:()=>playReal("grill",()=>noise(0.45,3400,0.12)),bakery:()=>playReal("bakery",()=>tone(1800,"sine",0.2,0.09)),ferry:()=>playReal("ferry",()=>tone(110,"sawtooth",0.6,0.14)),car:()=>playReal("car",()=>tone(160,"sawtooth",0.4,0.12)),scooter:()=>playReal("scooter",()=>tone(420,"square",0.2,0.08)),tech:()=>playReal("tech",()=>tone(1400,"sine",0.15,0.08)),rocket:()=>playReal("rocket",()=>noise(0.6,600,0.15)),buy:()=>playReal("buy",()=>{tone(560,"triangle",0.08,0.11);tone(840,"sine",0.14,0.11,0.06)}),sup:()=>playReal("sup",()=>[440,554,659].forEach((f,i)=>tone(f,"triangle",0.14,0.09,i*0.05))),cheer:()=>playReal("cheer",()=>{noise(0.9,1800,0.16);[523,659,784,1046].forEach((n,i)=>tone(n,"triangle",0.35,0.15,i*0.08))}),lux:()=>playReal("lux",()=>[880,1108,1318].forEach((f,i)=>tone(f,"sine",0.18,0.08,i*0.04))),ticket:()=>playReal("ticket",()=>tone(1550,"square",0.09,0.09)),vehicle:(em)=>playReal(em==="✈️"||em==="🚀"?"plane":em==="🚇"||em==="🚄"?"train":em==="🚗"?"car":em==="🛥️"?"ferry":"bus",()=>tone(135,"sawtooth",0.45,0.12)),whistle:()=>playReal("whistle",()=>tone(2900,"sine",0.35,0.13)),goal:()=>playReal("goal",()=>[523,659,784,1046].forEach((n,i)=>tone(n,"triangle",0.25,0.14,i*0.09))),lose:()=>playReal("lose",()=>tone(200,"sawtooth",0.4,0.11)),tab:()=>playReal("tab",()=>tone(600,"sine",0.04,0.04)),map:()=>playReal("map",()=>tone(400,"triangle",0.08,0.06)),fever:()=>playReal("fever",()=>tone(950,"sine",0.35,0.12)),ad:()=>playReal("ad",()=>tone(850,"sine",0.25,0.1)),stock_buy:()=>playReal("stock_buy",()=>tone(700,"triangle",0.1,0.1)),stock_sell:()=>playReal("stock_sell",()=>tone(1100,"sine",0.12,0.1))};
 function playItemSfx(name,type){const n=name.toLowerCase();if(n.includes("çay")||n.includes("kahve")||n.includes("starbaks"))SFX.tea();else if(n.includes("traktör")||n.includes("tamir")||n.includes("galeri")||n.includes("inşaat"))SFX.hammer();else if(n.includes("köfte")||n.includes("döner")||n.includes("midye")||n.includes("kokoreç")||n.includes("kafe"))SFX.grill();else if(n.includes("tatlı"))SFX.bakery();else if(n.includes("feribot")||n.includes("yat")||n.includes("yelkenli"))SFX.ferry();else if(n.includes("araba")||n.includes("şahin")||n.includes("tofaşk")||n.includes("taksi")||n.includes("gold")||n.includes("lamber"))SFX.car();else if(n.includes("mobilet")||n.includes("götür")||n.includes("cg"))SFX.scooter();else if(n.includes("yapay")||n.includes("robot")||n.includes("android"))SFX.tech();else if(n.includes("uzay")||n.includes("ay'da")||n.includes("galaksi"))SFX.rocket();else if(type===1)SFX.sup();else if(type===2)SFX.lux();else SFX.buy()}
 const Z=[
@@ -156,7 +156,7 @@ function showLuxPop(item){
     document.body.appendChild(el);setTimeout(()=>el.remove(),1200);
   }
 }
-function bShop(){const z=Z[window.S.zi],box=document.getElementById("shop");if(window.S.tab===0)box.innerHTML=z.u.map((x,i)=>`<div class="card"><div><h4>${x[0]} <span id="uc_${i}" style="color:#fbbf24">(0)</span></h4><p style="font-size:11px;color:#94a3b8">${x[1]}</p></div><button class="buy" id="ub_${i}" onclick="bU(${i})"></button></div>`).join("");else if(window.S.tab===1)box.innerHTML=z.s.map((x,i)=>`<div class="card"><div><h4>${x[0]} <span class="lvl-dots" id="sd_${i}"></span></h4><p style="font-size:11px;color:#94a3b8">${x[1]} <strong id="sl_${i}" style="color:#60a5fa">(Lv 0/4)</strong></p></div><button class="buy" style="background:#3b82f6;color:#fff" id="sb_${i}" onclick="bS(${i})"></button></div>`).join("");else if(window.S.tab===2)box.innerHTML=z.l.map((x,i)=>`<div class="card"><div><h4>${x[0]}</h4><p style="font-size:11px;color:#94a3b8">${x[1]}</p></div><button class="buy" style="background:#ec4899;color:#fff" id="lb_${i}" onclick="bL(${i})"></button></div>`).join("");else{const keys=Object.keys(bets);box.innerHTML=`<div class="card" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>⚽ Süper Lig İddaa (3 Maç • 1.85x)</strong><span style="font-size:11px;color:#fbbf24">${liveMatch?"⏱️ "+Math.min(90,liveMatch.sec*3)+"'":"Yenilenme: <span id='mTimer'>"+matchTimer+"sn</span> | "+keys.length+"/3"}</span></div>${matches.map(m=>`<div style="background:rgba(0,0,0,0.45);padding:7px;border-radius:12px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>🏠 ${tHtml(m.home)}</span><strong>${liveMatch&&liveMatch.scores[m.id]?liveMatch.scores[m.id][0]+" - "+liveMatch.scores[m.id][1]:"VS"}</strong><span>${tHtml(m.away)} ✈️</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px"><button class="bet-opt ${bets[m.id]==='1'?'sel':''}" onclick="selBet(${m.id},'1')">1 (${m.home.n})</button><button class="bet-opt ${bets[m.id]==='X'?'sel':''}" onclick="selBet(${m.id},'X')">X (Berabere)</button><button class="bet-opt ${bets[m.id]==='2'?'sel':''}" onclick="selBet(${m.id},'2')">2 (${m.away.n})</button></div></div>`).join("")}<button class="go" style="width:100%;padding:9px" onclick="startMatches()" ${!keys.length||liveMatch?"disabled":""}>${liveMatch?"Maçlar Canlı Oynanıyor...":"🎲 Maçları Başlat (Bahis: "+fmt(Math.floor(window.S.m*0.25))+" 🪙)"}</button></div><div class="card"><div><h4>📈 Borsa BIST-100 Hissesi</h4><p style="font-size:11px;color:#94a3b8">Fiyat: <strong id="stkP" style="color:#fbbf24">${stockPrice} 🪙</strong> | Elde: ${stockOwned}</p></div><div style="display:flex;gap:4px"><button class="buy" style="min-width:52px" onclick="if(window.S.m>=stockPrice){window.S.m-=stockPrice;stockOwned++;SFX.stock_buy();bShop()}">Al</button><button class="buy" style="min-width:52px;background:#ef4444;color:#fff" onclick="if(stockOwned>0){window.S.m+=stockPrice;stockOwned--;SFX.stock_sell();bShop()}">Sat</button></div></div>`}upd()}
+function bShop(){const z=Z[window.S.zi],box=document.getElementById("shop");if(window.S.tab===0)box.innerHTML=z.u.map((x,i)=>`<div class="card"><div><h4>${x[0]} <span id="uc_${i}" style="color:#fbbf24">(0)</span></h4><p style="font-size:11px;color:#94a3b8">${x[1]}</p></div><button class="buy" id="ub_${i}" onclick="bU(${i})"></button></div>`).join("");else if(window.S.tab===1)box.innerHTML=z.s.map((x,i)=>`<div class="card"><div><h4>${x[0]} <span class="lvl-dots" id="sd_${i}"></span></h4><p style="font-size:11px;color:#94a3b8">${x[1]} <strong id="sl_${i}" style="color:#60a5fa">(Lv 0/4)</strong></p></div><button class="buy" style="background:#3b82f6;color:#fff" id="sb_${i}" onclick="bS(${i})"></button></div>`).join("");else if(window.S.tab===2)box.innerHTML=z.l.map((x,i)=>`<div class="card"><div><h4>${x[0]}</h4><p style="font-size:11px;color:#94a3b8">${x[1]}</p></div><button class="buy" style="background:#ec4899;color:#fff" id="lb_${i}" onpointerdown="SFX.cheer()" onclick="bL(${i})"></button></div>`).join("");else{const keys=Object.keys(bets);box.innerHTML=`<div class="card" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>⚽ Süper Lig İddaa (3 Maç • 1.85x)</strong><span style="font-size:11px;color:#fbbf24">${liveMatch?"⏱️ "+Math.min(90,liveMatch.sec*3)+"'":"Yenilenme: <span id='mTimer'>"+matchTimer+"sn</span> | "+keys.length+"/3"}</span></div>${matches.map(m=>`<div style="background:rgba(0,0,0,0.45);padding:7px;border-radius:12px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>🏠 ${tHtml(m.home)}</span><strong>${liveMatch&&liveMatch.scores[m.id]?liveMatch.scores[m.id][0]+" - "+liveMatch.scores[m.id][1]:"VS"}</strong><span>${tHtml(m.away)} ✈️</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px"><button class="bet-opt ${bets[m.id]==='1'?'sel':''}" onclick="selBet(${m.id},'1')">1 (${m.home.n})</button><button class="bet-opt ${bets[m.id]==='X'?'sel':''}" onclick="selBet(${m.id},'X')">X (Berabere)</button><button class="bet-opt ${bets[m.id]==='2'?'sel':''}" onclick="selBet(${m.id},'2')">2 (${m.away.n})</button></div></div>`).join("")}<button class="go" style="width:100%;padding:9px" onclick="startMatches()" ${!keys.length||liveMatch?"disabled":""}>${liveMatch?"Maçlar Canlı Oynanıyor...":"🎲 Maçları Başlat (Bahis: "+fmt(Math.floor(window.S.m*0.25))+" 🪙)"}</button></div><div class="card"><div><h4>📈 Borsa BIST-100 Hissesi</h4><p style="font-size:11px;color:#94a3b8">Fiyat: <strong id="stkP" style="color:#fbbf24">${stockPrice} 🪙</strong> | Elde: ${stockOwned}</p></div><div style="display:flex;gap:4px"><button class="buy" style="min-width:52px" onclick="if(window.S.m>=stockPrice){window.S.m-=stockPrice;stockOwned++;SFX.stock_buy();bShop()}">Al</button><button class="buy" style="min-width:52px;background:#ef4444;color:#fff" onclick="if(stockOwned>0){window.S.m+=stockPrice;stockOwned--;SFX.stock_sell();bShop()}">Sat</button></div></div>`}upd()}
 function sTab(t){window.S.tab=t;SFX.tab();[0,1,2,3].forEach(i=>document.getElementById("t"+i).classList.toggle("act",i===t));bShop()}
 function bU(i){const z=Z[window.S.zi],co=Math.round(z.u[i][2]*Math.pow(1.32,window.S.uc[i]||0));if(window.S.m>=co){window.S.m-=co;window.S.uc[i]=(window.S.uc[i]||0)+1;playItemSfx(z.u[i][0],0);upd()}}
 function bS(i){const z=Z[window.S.zi],lv=window.S.sl[i]||0;if(lv>=4)return;const co=Math.round(z.s[i][2]*Math.pow(1.75,lv));if(window.S.m>=co){window.S.m-=co;window.S.sl[i]=lv+1;playItemSfx(z.s[i][0],1);upd()}}
@@ -387,27 +387,47 @@ window.loginMail = async function(isReg){
 };
 </script>
 <script>
-const AUDIO_CACHE = {};
+window.masterVol = 0.14;
+window.setVol = function(v){
+  const n = Number(v);
+  window.masterVol = (n / 100) * 0.18;
+  window.snd = n > 0;
+  const lbl = document.getElementById("volLbl");
+  if(lbl) lbl.textContent = "%" + n;
+};
+
+const RAW_AUDIO = {}, DECODED_BUF = {}, TRIM_OFFSET = {};
 ["coin","cheer","lux","buy","sup","ticket","whistle","goal","lose","tab","map","fever","ad","stock_buy","stock_sell","tea","hammer","grill","bakery","ferry","car","scooter","tech","rocket","bus","plane","train"].forEach(f=>{
   const a = new Audio("sounds/"+f+".mp3");
   a.preload = "auto";
-  AUDIO_CACHE[f] = a;
+  RAW_AUDIO[f] = a;
+  if(location.protocol.startsWith("http")){
+    fetch("sounds/"+f+".mp3").then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(buf=>{
+      DECODED_BUF[f] = buf;
+      const ch = buf.getChannelData(0);
+      for(let i=0;i<ch.length;i++){ if(Math.abs(ch[i])>0.015){ TRIM_OFFSET[f]=i/buf.sampleRate; break; } }
+    }).catch(()=>{});
+  }
 });
-
-window.masterVol = 0.28;
-window.setVol = function(v){
-  window.masterVol = (Number(v) / 100) * 0.35;
-  window.snd = Number(v) > 0;
-  const lbl = document.getElementById("volLbl");
-  if(lbl) lbl.textContent = "%" + v;
-};
 
 window.playReal = function(file, fb){
   if(!window.snd || window.masterVol <= 0) return;
-  const base = AUDIO_CACHE[file];
-  if(base){
+  if(DECODED_BUF[file]){
     try {
-      const a = base.cloneNode();
+      if(ctx.state==="suspended") ctx.resume();
+      const src = ctx.createBufferSource(), g = ctx.createGain();
+      src.buffer = DECODED_BUF[file];
+      g.gain.setValueAtTime(window.masterVol, ctx.currentTime);
+      src.connect(g); g.connect(ctx.destination);
+      src.start(0, TRIM_OFFSET[file] || 0);
+      return;
+    } catch(e){}
+  }
+  const a = RAW_AUDIO[file];
+  if(a){
+    try {
+      a.pause();
+      a.currentTime = 0;
       a.volume = Math.min(1, Math.max(0, window.masterVol));
       a.play().catch(()=>{ if(fb) fb(); });
       return;
@@ -416,10 +436,41 @@ window.playReal = function(file, fb){
   if(fb) fb();
 };
 
-const _origShowLux = window.showLuxPop;
 window.showLuxPop = function(item){
-  SFX.cheer();
-  if(_origShowLux) _origShowLux(item);
+  const parts=item[0].split(" "),icon=parts[0],title=parts.slice(1).join(" ");
+  const cfg = (typeof LUX_THEMES!=="undefined" && LUX_THEMES[title]) ? LUX_THEMES[title] : {rk:"✨ PRESTİJ EŞYASI ✨",orbs:[[icon,"✨"]],col:"#fbbf24",lvl:2};
+  const tier = cfg.lvl;
+  const sizes=["","74px","84px","96px","110px","126px"];
+  const box=document.getElementById("luxBox"),ic=document.getElementById("luxIcon"),r1=document.getElementById("ray1"),r2=document.getElementById("ray2"),gl=document.getElementById("galLayer");
+  if(box){ box.className="lux-card lux-t"+tier; box.style.borderColor=cfg.col; }
+  const rk=document.getElementById("luxRank"); if(rk){ rk.textContent=cfg.rk; rk.style.color=cfg.col; }
+  ic.textContent=icon; ic.style.fontSize=sizes[tier]; ic.style.animation=tier>=2?"pulseGlow 1.05s infinite":"none";
+  document.getElementById("luxName").textContent=title;
+  document.getElementById("luxBonus").textContent=item[1];
+  if(r1){r1.style.width=(270+tier*60)+"px";r1.style.height=(270+tier*60)+"px";}
+  if(r2) r2.style.display=tier>=3?"block":"none";
+  if(gl){
+    const starCount = 8 + tier * 8;
+    let h="";
+    for(let i=0;i<starCount;i++) h+=`<div class="gal-st" style="left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${10+tier*1.5+Math.random()*8}px;color:${cfg.col};animation-delay:${(Math.random()*1.5).toFixed(2)}s">✦</div>`;
+    cfg.orbs.forEach((pair,idx)=>{
+      const sz = 310 + idx * 135, half = sz / 2, dur = Math.max(5.5, 11 - tier * 1.1 + idx * 2.5), rev = idx % 2 === 1;
+      h+=`<div class="gal-ring" style="width:${sz}px;height:${sz}px;border-color:${cfg.col};animation:${rev?'orbSpin2':'orbSpin1'} ${dur}s linear infinite"><div class="gal-pl" style="left:-15px;top:${half-15}px;font-size:${22+tier*2.5}px">${pair[0]}</div><div class="gal-pl" style="left:${sz-15}px;top:${half-15}px;font-size:${22+tier*2.5}px">${pair[1]}</div></div>`;
+    });
+    gl.innerHTML=h; gl.style.display="block";
+  }
+  document.getElementById("mLux").style.display="flex";
+  if(tier>=3) setTimeout(()=>SFX.lux(),220);
+  if(tier>=5) setTimeout(()=>SFX.rocket(),400);
+  const count = 18 + tier * 15, syms = [icon, cfg.orbs[0][0], cfg.orbs[0][1], "🪙", "✨"];
+  for(let i=0;i<count;i++){
+    const el=document.createElement("div");el.className="burst-c";el.textContent=syms[i%syms.length];
+    el.style.fontSize=(17+tier*2)+"px";
+    const ang=(Math.PI*2*i)/count,dist=100+tier*24+Math.random()*135;
+    el.style.setProperty("--tx",Math.round(Math.cos(ang)*dist)+"px");
+    el.style.setProperty("--ty",Math.round(Math.sin(ang)*dist)+"px");
+    document.body.appendChild(el);setTimeout(()=>el.remove(),1300);
+  }
 };
 </script>
 </body></html>
