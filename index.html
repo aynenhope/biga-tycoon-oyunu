@@ -604,4 +604,14 @@ window.showLuxPop = function(item){
   }
 };
 </script>
+<script>
+const _origPlayItemSfx = window.playItemSfx;
+window.playItemSfx = function(name, type){
+  if(name.toLowerCase().includes("banka")){
+    SFX.stock_sell();
+    return;
+  }
+  if(_origPlayItemSfx) _origPlayItemSfx(name, type);
+};
+</script>
 </body></html>
