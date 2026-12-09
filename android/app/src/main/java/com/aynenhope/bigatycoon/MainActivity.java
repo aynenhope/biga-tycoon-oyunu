@@ -1,15 +1,1 @@
-package com.aynenhope.bigatycoon;
-
-import android.os.Bundle;
-import androidx.activity.EdgeToEdge;
-import com.getcapacitor.BridgeActivity;
-
-public class MainActivity extends BridgeActivity {
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-    getWindow().getDecorView().setBackgroundColor(android.graphics.Color.parseColor("#0b1220"));
-        super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-    }
-}
+﻿package com.aynenhope.bigatycoon; import android.os.Bundle; import com.getcapacitor.BridgeActivity; public class MainActivity extends BridgeActivity { @Override public void onCreate(Bundle savedInstanceState) { super.onCreate(savedInstanceState); if (getSupportActionBar() != null) getSupportActionBar().hide(); if (getActionBar() != null) getActionBar().hide(); } }
