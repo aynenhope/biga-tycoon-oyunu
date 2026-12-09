@@ -22,8 +22,7 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    buildTypes {
-        release {
+    signingConfigs { release { storeFile file("../../biga-release.keystore"); storePassword "BigaTycoon2026!"; keyAlias "bigakey"; keyPassword "BigaTycoon2026!" } } buildTypes { release { signingConfig signingConfigs.release;
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
