@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Sifirdan Zirveye Biga Tycoon</string>
-    <string name="title_activity_main">Sifirdan Zirveye Biga Tycoon</string>
+    <string name="app_name">Biga Tycoon</string>
+    <string name="title_activity_main">Biga Tycoon</string>
     <string name="package_name">com.aynenhope.bigatycoon</string>
     <string name="custom_url_scheme">com.aynenhope.bigatycoon</string>
 </resources>
