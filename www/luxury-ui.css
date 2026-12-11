@@ -1,6 +1,55 @@
-﻿:root{--gold-grad:linear-gradient(135deg,#fde047 0%,#eab308 45%,#ca8a04 100%);--emerald-grad:linear-gradient(135deg,#10b981 0%,#059669 50%,#047857 100%);--glass-bg:rgba(15,23,42,0.78);--glass-border:rgba(250,204,21,0.32)}
-body{background:radial-gradient(circle at 50% 0%,#064e3b 0%,#0f172a 48%,#020617 100%)!important;font-family:'Segoe UI',system-ui,-apple-system,sans-serif!important}
-.card,.panel,.stat-box,.upgrade-card,.shop-item,[class*="card"],[class*="panel"]{background:var(--glass-bg)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;border:1px solid var(--glass-border)!important;border-radius:18px!important;box-shadow:0 10px 28px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.12)!important;transition:transform .16s ease,box-shadow .16s ease!important}
-button,.btn,[class*="btn"]{background:var(--gold-grad)!important;color:#0f172a!important;font-weight:800!important;letter-spacing:.3px!important;border:none!important;border-radius:14px!important;box-shadow:0 5px 0 #854d0e,0 10px 20px rgba(234,179,8,0.35)!important;text-shadow:0 1px 0 rgba(255,255,255,0.4)!important;transition:all .12s ease!important}
-button:active,.btn:active,[class*="btn"]:active{transform:translateY(3px) scale(0.97)!important;box-shadow:0 2px 0 #854d0e,0 4px 10px rgba(234,179,8,0.25)!important}
-nav,.nav,.bottom-nav,.tabs,[class*="nav"],[class*="tab"]{background:rgba(2,6,23,0.92)!important;backdrop-filter:blur(16px)!important;border-top:1px solid rgba(250,204,21,0.25)!important;box-shadow:0 -8px 25px rgba(0,0,0,0.6)!important}
+:root{--gold-grad:linear-gradient(145deg,#fef08a 0%,#eab308 50%,#a16207 100%);--emerald-grad:linear-gradient(145deg,#10b981 0%,#059669 50%,#047857 100%);--glass-bg:rgba(15,23,42,0.88);--glass-border:rgba(250,204,21,0.38)}
+html,body{background:#030712!important;background-image:radial-gradient(circle at 50% 0%,#064e3b 0%,#0f172a 48%,#020617 100%)!important;color:#f8fafc!important;font-family:'Segoe UI',system-ui,-apple-system,sans-serif!important}
+.card,.panel,.stat-box,.upgrade-card,.shop-item,[class*="card"],[class*="panel"],[class*="helper"],[class*="luxury"]{background:var(--glass-bg)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;border:1px solid var(--glass-border)!important;border-radius:18px!important;color:#f8fafc!important;box-shadow:0 10px 28px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.12)!important}
+.card h1,.card h2,.card h3,.card h4,.card strong,.card b,[class*="title"],[class*="name"],[class*="price"],[class*="cost"]{color:#fde047!important;font-weight:800!important;text-shadow:0 1px 3px rgba(0,0,0,0.85)!important}
+button,.btn,[class*="btn"]{background:var(--gold-grad)!important;color:#0f172a!important;font-weight:900!important;border:none!important;border-radius:14px!important;box-shadow:0 5px 0 #854d0e,0 8px 18px rgba(234,179,8,0.35)!important;text-shadow:none!important;transition:all .14s ease!important}
+button *,.btn *,[class*="btn"] *{color:#0f172a!important;text-shadow:none!important}
+.hope-cant-afford button,.hope-cant-afford .btn,.hope-cant-afford [class*="btn"],button:disabled,.btn:disabled,[disabled]{opacity:0.65!important;filter:brightness(0.55) saturate(0.65)!important;box-shadow:0 3px 0 #713f12!important;transform:none!important}
+.hope-can-afford button,.hope-can-afford .btn,.hope-can-afford [class*="btn"]{opacity:1!important;filter:none!important}
+.hope-bet-selected{background:linear-gradient(145deg,#34d399 0%,#10b981 55%,#047857 100%)!important;color:#ffffff!important;border:2px solid #fef08a!important;box-shadow:0 4px 0 #065f46,0 0 18px rgba(16,185,129,0.85)!important;opacity:1!important;filter:none!important}
+.hope-bet-selected *{color:#ffffff!important}
+nav,.nav,.bottom-nav,.tabs,[class*="nav"],[class*="tab"]{background:rgba(2,6,23,0.95)!important;backdrop-filter:blur(16px)!important;border-top:1px solid rgba(250,204,21,0.3)!important}
+nav *,.nav *,.tabs *,[class*="tab"] *{color:#f8fafc!important}
+.hope-clean-alert{background:linear-gradient(160deg,#0f172a 0%,#064e3b 100%)!important;background-image:linear-gradient(160deg,#0f172a 0%,#064e3b 100%)!important;border:2px solid #facc15!important;border-radius:20px!important;color:#fef08a!important;font-weight:800!important;box-shadow:0 20px 50px rgba(0,0,0,0.95),0 0 24px rgba(250,204,21,0.3)!important;padding:20px 24px!important;text-align:center!important}
+
+
+
+/* Orijinal Bahis Secimi, Tutar Secimi ve Kilit Durumu */
+.bet-opt, .bet-amt {
+  opacity: 0.66 !important;
+  filter: brightness(0.62) saturate(0.75) !important;
+  transition: transform 0.14s ease, opacity 0.14s ease !important;
+}
+.bet-opt.sel, button.bet-opt.sel, .bet-amt.sel, button.bet-amt.sel {
+  background: linear-gradient(145deg, #34d399 0%, #10b981 55%, #047857 100%) !important;
+  color: #ffffff !important;
+  border: 2px solid #fef08a !important;
+  box-shadow: 0 4px 0 #065f46, 0 0 18px rgba(16, 185, 129, 0.9) !important;
+  transform: scale(1.03) !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+.bet-opt.sel *, .bet-amt.sel * { color: #ffffff !important; }
+.bet-opt:disabled, .bet-amt:disabled {
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+
+
+
+
+/* Kalin & Tok Mobil Oyun Tipografisi + Eski Giris Ekrani Gizleme */
+@import url('https://googleapis.com');
+
+#mStart {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+html, body, div, span, p, a, li, label, input, select, textarea, button, .btn, h1, h2, h3, h4, strong, b {
+  font-family: 'Rubik', 'sans-serif-black', 'Arial Black', sans-serif !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.4px !important;
+  -webkit-font-smoothing: antialiased;
+}
